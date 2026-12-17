@@ -28,7 +28,7 @@ export default async function Home() {
             <span className="live-dot size-2 rounded-full bg-ember" aria-hidden="true" />
             중국 현지 플랫폼 실시간 수집 중
           </p>
-          <h1 className="animate-rise mx-auto mt-7 max-w-[13em] text-balance text-[clamp(44px,8vw,96px)] font-extrabold leading-[1.04] tracking-[-0.045em] [animation-delay:80ms]">
+          <h1 className="animate-rise mx-auto mt-7 max-w-[13em] text-balance text-[clamp(30px,7.4vw,96px)] font-extrabold leading-[1.08] tracking-[-0.045em] [animation-delay:80ms]">
             중국에서 <span className="text-ember">터지기</span> 전에,<br /><span className="text-white/45">먼저</span> 검진하세요.
           </h1>
           <p className="animate-rise mx-auto mt-7 max-w-[34em] text-balance text-[clamp(17px,2vw,21px)] leading-[1.6] text-white/70 [animation-delay:160ms]">
