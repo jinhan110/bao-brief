@@ -36,3 +36,13 @@ def test_weibo():
 def test_baidu():
     html = '<html><!--s-data:{"data":{"cards":[{"content":[{"word":"置顶","isTop":true},{"word":"六大行集体发声","hotScore":"7712100","url":"https://www.baidu.com/s?wd=x"}]}]}}--></html>'
     assert parse_baidu_sdata(html) == [("六大行集体发声", "7712100", "https://www.baidu.com/s?wd=x")]
+
+
+def test_parse_baidu_api_nested():
+    from collector import parse_baidu_api
+    data = {"data": {"cards": [{"content": [{"content": [
+        {"word": "置顶", "isTop": True},
+        {"word": "关键词一", "hotScore": 7809000, "url": "https://www.baidu.com/s?wd=1"},
+        {"query": "关键词二", "hotScore": 7000000, "rawUrl": "https://www.baidu.com/s?wd=2"},
+    ]}]}]}}
+    assert parse_baidu_api(data) == [("关键词一", "7809000", "https://www.baidu.com/s?wd=1"), ("关键词二", "7000000", "https://www.baidu.com/s?wd=2")]
