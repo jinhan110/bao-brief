@@ -84,3 +84,7 @@ a[data-spotlight]:hover::before { opacity: 1; }
   .js [data-reveal] { opacity: 1; transform: none; }
   .marquee-track { animation: none; }
 }
+.marquee-reverse { animation-direction: reverse; animation-duration: 70s; }
+
+/* 꽉 찬 글자 옆에 두는 옅은 글자 (한글 가변 폰트는 외곽선 효과가 겹쳐 보여 옅은 채움으로 대신) */
+.text-ghost { color: #c7c7cc; }

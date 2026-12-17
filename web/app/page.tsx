@@ -3,6 +3,7 @@ import HeroForm from '../components/HeroForm';
 import LiveTicker from '../components/LiveTicker';
 import LiveStats from '../components/LiveStats';
 import ServiceType from '../components/ServiceType';
+import ScrollFillText from '../components/ScrollFillText';
 import { Chevron } from '../components/ui';
 import { wrap } from '../components/Blocks';
 import { getLatestTrends } from '../lib/trends';
@@ -19,7 +20,7 @@ export default async function Home() {
   return (
     <>
       {/* 히어로: 커서를 따라다니는 빛 */}
-      <section data-spotlight className="overflow-hidden bg-mist pb-24 pt-16 md:-mt-16 md:pt-40">
+      <section data-spotlight className="overflow-hidden bg-mist pb-24 pt-16 md:-mt-[76px] md:pt-44">
         <div className={`${wrap} text-center`}>
           <p className="animate-rise inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-[13px] font-semibold text-ink-2 ring-1 ring-black/[0.05]">
             <span className="live-dot size-2 rounded-full bg-[#34c759]" aria-hidden="true" />
@@ -56,11 +57,22 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* 스크롤하면 차오르는 핵심 메시지 */}
+      <section aria-label="핵심 메시지" className="bg-mist py-28 sm:py-40">
+        <div className={wrap}>
+          <p className="text-[13px] font-semibold tracking-[0.12em] text-action">WHY ALL TEAMS</p>
+          <ScrollFillText
+            text="회사 안의 모든 부서가 중국을 이해하고 공감할 때, 중국에서 성공할 확률이 올라갑니다."
+            className="mt-6 max-w-[18em] text-balance text-[clamp(34px,5.6vw,72px)] font-extrabold leading-[1.18] tracking-[-0.04em]" />
+          <a href="/teams/" className="mt-10 inline-flex min-h-11 items-center gap-1 text-[17px] text-link hover:underline">전 부서의 중국 보기 <Chevron /></a>
+        </div>
+      </section>
+
       {/* 대형 서비스 목록 */}
-      <section aria-labelledby="svc-title" className="pb-24 sm:pb-32">
+      <section aria-labelledby="svc-title" className="py-24 sm:py-32">
         <div className={wrap}>
           <div data-reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <h2 id="svc-title" className="text-balance text-[clamp(32px,4.6vw,56px)] font-bold leading-[1.1] tracking-[-0.03em]">검진하고, 처방합니다.</h2>
+            <h2 id="svc-title" className="text-balance text-[clamp(32px,4.6vw,56px)] font-bold leading-[1.1] tracking-[-0.03em]">검진하고, <span className="text-ghost">처방합니다.</span></h2>
             <a href="/services/" className="inline-flex min-h-11 items-center gap-1 text-[17px] text-link hover:underline">서비스 전체 보기 <Chevron /></a>
           </div>
           <ServiceType />
