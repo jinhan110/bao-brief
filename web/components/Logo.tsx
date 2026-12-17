@@ -11,7 +11,7 @@ export function Mark({ className = 'size-7' }: { className?: string }) {
 export default function Logo({ className = '' }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
-      <Mark className="size-7 text-ink" />
+      <Mark className="size-7 text-ember" />
       <span className="text-[16px] font-extrabold tracking-[0.06em]">BAO BRIEF</span>
     </span>
   );
