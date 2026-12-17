@@ -6,5 +6,5 @@ export const SITE = {
   ceo: '',          // 대표자
   bizNo: '',        // 사업자등록번호
   email: '',        // 문의 이메일
-  kakao: '',        // 카카오톡 채널 주소 (예: https://pf.kakao.com/_xxxx) — 채우면 오른쪽 아래 버튼이 생긴다
+  kakao: 'https://pf.kakao.com/_yabDX/chat',        // 카카오톡 채널 주소 (예: https://pf.kakao.com/_xxxx) — 채우면 오른쪽 아래 버튼이 생긴다
 };
