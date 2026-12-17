@@ -3,7 +3,7 @@ import { Chevron } from './ui';
 /** 각 페이지 맨 위: 회색 띠 위의 큰 제목 */
 export function PageHead({ title, sub }: { title: React.ReactNode; sub?: React.ReactNode }) {
   return (
-    <section data-spotlight className="overflow-hidden bg-mist pb-16 pt-16 text-center sm:pb-20 md:-mt-16 md:pt-40">
+    <section data-spotlight className="overflow-hidden bg-mist pb-16 pt-16 text-center sm:pb-20 md:-mt-[76px] md:pt-44">
       <div className="mx-auto max-w-[1080px] px-5 sm:px-8">
         <h1 className="animate-rise mx-auto max-w-[16em] text-balance text-[clamp(38px,6.4vw,76px)] font-extrabold leading-[1.04] tracking-[-0.04em]">{title}</h1>
         {sub && <p className="animate-rise [animation-delay:120ms] mx-auto mt-6 max-w-[36em] text-balance text-[clamp(17px,1.8vw,22px)] leading-[1.5] text-ink-2">{sub}</p>}

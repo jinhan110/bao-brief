@@ -14,13 +14,16 @@ export default function Header() {
     if (nav && on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2;
   }, [path]);
   useEffect(() => {
-    const f = () => setScrolled(window.scrollY > 8);
+    const f = () => setScrolled(window.scrollY > 40);
     f(); window.addEventListener('scroll', f, { passive: true });
     return () => window.removeEventListener('scroll', f);
   }, []);
   return (
-    <header className={`sticky top-0 z-40 transition-[background-color,box-shadow] duration-300 ${scrolled ? 'bg-paper/80 shadow-[0_1px_0_rgba(0,0,0,0.08)] backdrop-blur-xl backdrop-saturate-150' : 'bg-paper/80 backdrop-blur-xl md:bg-transparent md:backdrop-blur-none'}`}>
-      <div className="mx-auto flex min-h-16 max-w-[1120px] flex-wrap items-center justify-between gap-x-6 px-5 pt-2 sm:px-8 md:flex-nowrap md:pt-0">
+    <header className="sticky top-0 z-40 md:px-6 md:pt-3">
+      <div className={`mx-auto flex min-h-16 flex-wrap items-center justify-between gap-x-6 px-5 pt-2 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:px-8 md:flex-nowrap md:pt-0
+        ${scrolled
+          ? 'max-w-[1120px] bg-paper/80 shadow-[0_1px_0_rgba(0,0,0,0.08)] backdrop-blur-xl backdrop-saturate-150 md:min-h-14 md:max-w-[820px] md:rounded-full md:px-3 md:pl-5 md:shadow-[0_10px_30px_-12px_rgba(0,30,80,0.25)] md:ring-1 md:ring-black/[0.06]'
+          : 'max-w-[1120px] bg-paper/80 backdrop-blur-xl md:bg-transparent md:backdrop-blur-none'}`}>
         <a href="/" aria-label="BAO BRIEF 홈" data-magnetic className="shrink-0 py-2"><Logo /></a>
         <nav ref={navRef} aria-label="주 메뉴" className="nav-fade relative order-3 -mx-5 w-[calc(100%+2.5rem)] overflow-x-auto px-5 md:order-none md:mx-0 md:w-auto md:overflow-visible md:px-0">
           <ul className="flex items-center gap-1 whitespace-nowrap text-[14px] text-ink-2">
