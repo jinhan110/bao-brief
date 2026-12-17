@@ -119,9 +119,32 @@ def collect_douyin(page) -> list[Trend]:
     ]
 
 
+def parse_baidu_api(data: dict) -> list[tuple[str, str | None, str | None]]:
+    """top.baidu.com/api/board JSON에서 (키워드, 열기, 링크)를 뽑는다. 카드 안에 content가 한 겹 더 있을 수 있다."""
+    items = []
+    for card in (data.get("data") or {}).get("cards", []):
+        rows = card.get("content") or []
+        if rows and isinstance(rows[0], dict) and isinstance(rows[0].get("content"), list):
+            rows = [r for grp in rows for r in grp["content"]]
+        for c in rows:
+            if c.get("isTop"):
+                continue
+            items.append((c.get("word") or c.get("query"), str(c.get("hotScore") or "") or None, c.get("url") or c.get("rawUrl")))
+    return [i for i in items if i[0]]
+
+
 def collect_baidu(page) -> list[Trend]:
-    page.goto("https://top.baidu.com/board?tab=realtime", wait_until="domcontentloaded", timeout=45000)
-    items = parse_baidu_sdata(page.content())
+    items: list = []
+    # 1) 공개 JSON (화면보다 가볍고 해외 접속에서도 잘 열린다)
+    try:
+        r = page.request.get("https://top.baidu.com/api/board?platform=wise&tab=realtime", timeout=20000)
+        if r.ok:
+            items = parse_baidu_api(r.json())
+    except Exception as e:  # noqa: BLE001
+        print(f"[baidu] API 실패, 화면으로 전환: {e}")
+    if not items:
+        page.goto("https://top.baidu.com/board?tab=realtime", wait_until="domcontentloaded", timeout=45000)
+        items = parse_baidu_sdata(page.content())
     if not items:  # JSON이 없으면 화면 요소에서 읽는다
         page.wait_for_selector("[class*='category-wrap']", timeout=20000)
         items = page.eval_on_selector_all(
