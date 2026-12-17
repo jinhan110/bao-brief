@@ -106,3 +106,15 @@ drop policy if exists "anyone can request diagnosis" on public.leads;
 create policy "anyone can request diagnosis" on public.leads for insert to anon, authenticated
   with check (consent = true and status = 'new' and notified = false);
 -- 읽기·수정은 Supabase 대시보드 또는 service_role 키로만
+
+-- =====================================================================
+-- 7) API 권한 (새 프로젝트에서 "새 표에 API 권한 자동 부여"를 끈 경우에도 동작하도록 명시)
+-- =====================================================================
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.trends to anon, authenticated;
+grant insert on public.subscribers, public.leads to anon, authenticated;
+grant usage on sequence public.subscribers_id_seq, public.leads_id_seq to anon, authenticated;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+-- 공개 역할에는 읽기/넣기 외 권한을 주지 않는다 (Supabase 기본값으로 붙는 truncate 등 제거)
+revoke truncate, references, trigger on all tables in schema public from anon, authenticated;
