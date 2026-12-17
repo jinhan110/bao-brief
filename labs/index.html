@@ -79,24 +79,6 @@
   .principle b { display: block; font-size: 20px; letter-spacing: -0.02em; }
   .principle p { margin-top: 8px; color: var(--ink-2); font-size: 16px; line-height: 1.6; }
 
-  /* 구조도 */
-  .tree { margin-top: 56px; }
-  .tree-root { display: flex; justify-content: center; }
-  .node-root { display: inline-flex; align-items: center; background: var(--ink); border-radius: 20px; padding: 18px 28px; }
-  .node-root svg { width: 30px; height: 30px; }
-  .stem { width: 2px; height: 36px; background: var(--line); margin: 0 auto; }
-  .branches { position: relative; display: grid; gap: 16px; }
-  @media (min-width: 760px) {
-    .branches { max-width: 760px; margin: 0 auto; }
-  }
-  .branch { background: var(--paper); border: 1px solid rgba(0,0,0,.08); border-radius: 24px; padding: 28px; }
-  .branch h3 { font-size: 13px; letter-spacing: .14em; color: var(--ink-3); text-transform: uppercase; }
-  .branch .title { margin-top: 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-  .chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; background: var(--mist); }
-  .chip.live { background: var(--ink); color: #fff; }
-  .chip.soon { color: var(--ink-3); background: transparent; border: 1px dashed var(--line); }
-
   /* 서비스 */
   .grid { margin-top: 56px; display: grid; gap: 16px; }
   @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
@@ -113,18 +95,6 @@
   .card.feature .go { margin-top: 20px; font-weight: 700; font-size: 15px; }
   .card.feature .tag + .go { margin-top: 12px; }
   .note { margin-top: 20px; font-size: 14px; color: var(--ink-3); }
-
-  /* 브랜드 */
-  .brands { margin-top: 56px; display: grid; gap: 16px; }
-  @media (min-width: 760px) { .brands { grid-template-columns: repeat(3, 1fr); } }
-  .brand { position: relative; overflow: hidden; border-radius: 28px; min-height: 300px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; color: var(--ink); }
-  .brand.f { background: linear-gradient(160deg, #ecebe8, #d9d6d0); }
-  .brand.b { background: linear-gradient(160deg, #f4ece9, #e6d4cf); }
-  .brand.w { background: linear-gradient(160deg, #e9efe8, #d3dfd1); }
-  .brand .cat { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(29,29,31,.6); }
-  .brand .big { font-size: clamp(34px, 4vw, 44px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-  .brand .desc { margin-top: 10px; font-size: 15px; color: rgba(29,29,31,.7); }
-  .brand .soon { align-self: flex-start; margin-top: 24px; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.65); }
 
   /* 문의 */
   .contact { background: var(--ink); color: #fff; text-align: center; }
@@ -153,7 +123,7 @@
       <span class="wm" aria-hidden="true"><span class="wm-a">BÀO</span><span class="wm-b">LABS</span></span>
     </a>
     <nav class="main" aria-label="주요 메뉴">
-      <a href="#about">회사</a><a href="#structure">구조</a><a href="#services">서비스</a><a href="#brands">브랜드</a><a href="#contact">문의</a>
+      <a href="#about">회사</a><a href="#services">서비스</a><a href="#contact">문의</a>
     </nav>
     <div class="actions">
       <a class="btn btn-kakao icon" href="https://pf.kakao.com/_yabDX/chat" target="_blank" rel="noopener noreferrer" aria-label="카카오톡으로 상담하기 (새 창)">
@@ -189,30 +159,8 @@
     </div>
   </section>
 
-  <section id="structure" style="background:var(--mist)">
-    <div class="wrap">
-      <p class="kicker" data-reveal>STRUCTURE</p>
-      <h2 data-reveal style="--d:60ms">하나의 회사, <span class="soft">여러 개의 서비스.</span></h2>
-      <p class="lead" data-reveal style="--d:120ms">BAO LABS 아래에서 각 서비스가 하나의 팀처럼 움직입니다.</p>
-      <div class="tree" data-reveal style="--d:160ms">
-        <div class="tree-root"><span class="node-root" aria-label="BAO LABS"><span class="wm wm-lg" aria-hidden="true"><span class="wm-a">BÀO</span><span class="wm-b">LABS</span></span></span></div>
-        <div class="stem"></div>
-        <div class="branches">
-          <div class="branch">
-            <h3>For Business</h3>
-            <div class="chips">
-              <a class="chip live" href="https://brief.bao.ai.kr/">BAO BRIEF →</a>
-              <span class="chip">BAO STORE</span><span class="chip">BAO LIVE</span><span class="chip">BAO STUDIO</span>
-              <span class="chip">BAO TRADE</span><span class="chip">BAO LOGISTICS</span><span class="chip">BAO SPACE</span>
-              <span class="chip">BAO CLASS</span><span class="chip soon">BAO DATA · 준비 중</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="services">
+  <section id="services" style="background:var(--mist)">
     <div class="wrap">
       <p class="kicker" data-reveal>FOR BUSINESS</p>
       <h2 data-reveal style="--d:60ms">진단부터 운영까지, <span class="soft">한 팀이 맡습니다.</span></h2>
@@ -236,18 +184,6 @@
     </div>
   </section>
 
-  <section id="brands" style="background:var(--mist)">
-    <div class="wrap">
-      <p class="kicker" data-reveal>FOR CONSUMERS</p>
-      <h2 data-reveal style="--d:60ms">직접 만드는 <span class="soft">브랜드.</span></h2>
-      <p class="lead" data-reveal style="--d:120ms">중국과 한국 시장을 함께 보는 시선으로, 우리만의 브랜드를 준비하고 있습니다.</p>
-      <div class="brands">
-        <div class="brand f" data-reveal><div><span class="cat">Fashion</span><p class="big" style="margin-top:16px">패션</p><p class="desc">여성 컨템포러리 패션</p></div><span class="soon">Coming soon</span></div>
-        <div class="brand b" data-reveal style="--d:80ms"><div><span class="cat">Beauty</span><p class="big" style="margin-top:16px">뷰티</p><p class="desc">화장품 브랜드</p></div><span class="soon">Coming soon</span></div>
-        <div class="brand w" data-reveal style="--d:160ms"><div><span class="cat">Wellness</span><p class="big" style="margin-top:16px">웰니스</p><p class="desc">건강기능식품 브랜드</p></div><span class="soon">Coming soon</span></div>
-      </div>
-    </div>
-  </section>
 
   <section class="contact" id="contact">
     <div class="wrap">
@@ -268,7 +204,7 @@
       <span class="wm" aria-hidden="true"><span class="wm-a">BÀO</span><span class="wm-b">LABS</span></span>
     </a>
     <nav aria-label="바닥글 메뉴">
-      <a href="https://brief.bao.ai.kr/">BAO BRIEF</a><a href="#services">서비스</a><a href="#brands">브랜드</a><a href="https://pf.kakao.com/_yabDX/chat" target="_blank" rel="noopener noreferrer">카톡 상담</a>
+      <a href="https://brief.bao.ai.kr/">BAO BRIEF</a><a href="#services">서비스</a><a href="https://pf.kakao.com/_yabDX/chat" target="_blank" rel="noopener noreferrer">카톡 상담</a>
     </nav>
     <p>© 2026 BAO LABS</p>
   </div>
