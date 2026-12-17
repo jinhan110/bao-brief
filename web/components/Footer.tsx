@@ -23,7 +23,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-line/70">
         <div className="mx-auto flex max-w-[1120px] flex-col gap-2 px-5 py-2 text-[12px] text-ink-3 sm:px-8 md:flex-row md:items-center md:justify-between">
-          <p>{info.length ? info.join(' · ') : `© 2026 ${SITE.name}`}</p>
+          <p>{info.length ? info.join(' · ') : `© 2026 ${SITE.name}`} · <a href="https://bao.ai.kr/" className="hover:text-ink">A BAO LABS service</a></p>
           <ul className="flex gap-5">
             <li><a href="#" className="inline-flex min-h-11 items-center hover:text-ink">이용약관</a></li>
             <li><a href="#" className="inline-flex min-h-11 items-center font-semibold hover:text-ink">개인정보처리방침</a></li>
