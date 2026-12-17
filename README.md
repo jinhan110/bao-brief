@@ -70,7 +70,7 @@ Vercel 무료(Hobby) 플랜은 상업적 사용이 금지라 쓰지 않는다.
 
 ### 5. 진단 신청 관리
 - Supabase **Table Editor > leads**에서 `score` 높은 순으로 본다.
-- 등급: A(70점 이상, 바로 연락) · B(45점 이상, 진단 후 연락) · C(자료 발송)
+- 등급: A(70점 이상, 바로 연락) · B(45점 이상, 진단 후 연락) · C(자료 발송) · N(첫 화면 간편 신청 — 진출 단계·운영 방식·매출 정보가 없음. 영업일 1일 안에 연락해 정보를 채운다)
 - 진행 상황은 `status` 칸을 new → diagnosing → sent → meeting → won/lost로 바꿔 관리한다.
 - 점수 규칙은 `supabase/schema.sql`의 `score_lead` 함수에서 바꾼다.
 
