@@ -48,11 +48,11 @@
   .btn-ghost { background: rgba(29,29,31,.06); color: var(--ink); } .btn-ghost:hover { background: rgba(29,29,31,.1); }
   .bubble { width: 18px; height: 18px; }
 
-  /* 워드마크: BÀO / LABS 두 줄 */
-  .wm { display: inline-flex; flex-direction: column; line-height: .92; font-family: Inter, 'Pretendard Variable', Pretendard, -apple-system, sans-serif; }
-  .wm-a { font-weight: 800; font-size: 19px; letter-spacing: .01em; color: var(--ink); }
-  .wm-b { font-weight: 700; font-size: 12.5px; letter-spacing: .06em; color: var(--ink-3); margin-top: 2px; }
-  .wm-lg .wm-a { font-size: 30px; color: #fff; } .wm-lg .wm-b { font-size: 19px; color: #a1a1a6; margin-top: 3px; }
+  /* 워드마크: BÀO LABS 좌우 배치 */
+  .wm { display: inline-flex; align-items: baseline; gap: .28em; line-height: 1; font-family: Inter, 'Pretendard Variable', Pretendard, -apple-system, sans-serif; font-size: 19px; }
+  .wm-a { font-weight: 800; letter-spacing: .01em; color: var(--ink); }
+  .wm-b { font-weight: 700; letter-spacing: .02em; color: var(--ink-3); }
+  .wm-lg { font-size: 30px; } .wm-lg .wm-a { color: #fff; } .wm-lg .wm-b { color: #a1a1a6; }
   /* 히어로 */
   .hero { position: relative; overflow: hidden; background: var(--mist); padding: 112px 0 120px; text-align: center; }
   .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none;
