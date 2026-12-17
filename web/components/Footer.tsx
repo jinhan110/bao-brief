@@ -1,19 +1,26 @@
 import { NAV } from '../lib/nav';
+import { SITE } from '../lib/site';
+import Logo from './Logo';
 
 export default function Footer() {
+  const info = [SITE.company, SITE.ceo && `대표 ${SITE.ceo}`, SITE.bizNo && `사업자등록번호 ${SITE.bizNo}`, SITE.email && `문의 ${SITE.email}`].filter(Boolean);
   return (
-    <footer className="border-t border-line bg-mist">
-      <div className="mx-auto max-w-[1080px] px-5 py-8 text-[12px] leading-[1.7] text-ink-3 sm:px-8">
-        <ul className="flex flex-wrap gap-x-6 gap-y-1 border-b border-line pb-4">
-          {NAV.map((n) => <li key={n.href}><a href={n.href} className="hover:text-ink">{n.label}</a></li>)}
-          <li><a href="/apply/" className="hover:text-ink">무료 검진 신청</a></li>
-        </ul>
-        <div className="flex flex-col justify-between gap-3 pt-4 md:flex-row">
-          <div>
-            <p className="font-semibold tracking-[0.04em] text-ink-2">BAO BRIEF</p>
-            <p>[회사명] · 대표 [이름] · 사업자등록번호 [000-00-00000] · 문의 [이메일 주소]</p>
-          </div>
-          <ul className="flex flex-wrap gap-5">
+    <footer className="border-t border-line/70 bg-paper">
+      <div className="mx-auto grid max-w-[1120px] gap-10 px-5 pb-10 pt-14 sm:px-8 md:grid-cols-[1.2fr_1fr]">
+        <div>
+          <Logo />
+          <p className="mt-4 max-w-[22rem] text-[15px] leading-[1.6] text-ink-3">중국 사업을 정기 검진합니다. 중국 현지 데이터로 읽고, 현장 경험으로 처방합니다.</p>
+          <a href="/apply/" className="mt-6 inline-flex h-11 items-center rounded-full bg-action px-5 text-[15px] font-semibold text-white hover:bg-action-dark">무료 검진 신청</a>
+        </div>
+        <nav aria-label="사이트 지도" className="grid grid-cols-2 content-start gap-x-10 gap-y-3 text-[15px] text-ink-2 sm:grid-cols-3 md:justify-self-end">
+          {NAV.map((n) => <a key={n.href} href={n.href} className="hover:text-ink">{n.label}</a>)}
+          <a href="/apply/" className="hover:text-ink">무료 검진 신청</a>
+        </nav>
+      </div>
+      <div className="border-t border-line/70">
+        <div className="mx-auto flex max-w-[1120px] flex-col gap-2 px-5 py-5 text-[12px] text-ink-3 sm:px-8 md:flex-row md:items-center md:justify-between">
+          <p>{info.length ? info.join(' · ') : `© 2026 ${SITE.name}`}</p>
+          <ul className="flex gap-5">
             <li><a href="#" className="hover:text-ink">이용약관</a></li>
             <li><a href="#" className="font-semibold hover:text-ink">개인정보처리방침</a></li>
           </ul>

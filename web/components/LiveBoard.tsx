@@ -3,6 +3,15 @@ import { useState } from 'react';
 import { PLATFORMS, kst, type Platform, type Trend } from '../lib/trends';
 import { useLiveTrends } from './useLiveTrends';
 
+/** 열기 숫자를 읽기 쉽게: 1177376 → 117.7만, '1211.1万' → 1211.1만 */
+function heat(h?: string | null) {
+  if (!h) return '';
+  const t = h.replace('万', '만');
+  const n = Number(t.replace(/,/g, ''));
+  if (Number.isFinite(n) && n >= 10000) return `${(n / 10000).toFixed(n >= 1e6 ? 0 : 1)}만`;
+  return t;
+}
+
 export default function LiveBoard({ initial, rows = 10 }: { initial: Trend[]; rows?: number }) {
   const trends = useLiveTrends(initial);
   const available = PLATFORMS.filter((p) => trends.some((t) => t.platform === p.id));
@@ -22,7 +31,7 @@ export default function LiveBoard({ initial, rows = 10 }: { initial: Trend[]; ro
         </div>
         {at && <p className="text-sm text-ink-3">{kst(at)} 수집 · 각 플랫폼 원문 기준</p>}
       </div>
-      <table role="tabpanel" className="mt-4 w-full border-collapse text-left text-sm">
+      <table role="tabpanel" className="mt-5 w-full border-collapse text-left text-[15px]">
         <thead>
           <tr className="border-y border-line text-xs text-ink-3">
             <th scope="col" className="w-14 py-2 font-medium">순위</th>
@@ -32,13 +41,13 @@ export default function LiveBoard({ initial, rows = 10 }: { initial: Trend[]; ro
         </thead>
         <tbody>
           {list.map((t) => (
-            <tr key={t.rank} className="border-b border-line">
-              <td className={`py-2.5 font-bold ${t.rank <= 3 ? 'text-action' : 'text-ink-3'}`}>{t.rank}</td>
-              <td className="py-2.5 pr-4">
-                <a href={t.url} target="_blank" rel="noreferrer" className="font-medium hover:underline">{t.keyword_ko ?? t.keyword}</a>
-                <span className="ml-2 hidden text-xs text-ink-3 md:inline" lang="zh">{t.keyword}</span>
+            <tr key={t.rank} className="group border-b border-line/70 transition-colors hover:bg-mist/70">
+              <td className={`py-3.5 pl-2 font-bold tabular-nums ${t.rank <= 3 ? 'text-action' : 'text-ink-3'}`}>{t.rank}</td>
+              <td className="py-3.5 pr-4">
+                <a href={t.url} target="_blank" rel="noreferrer" className="font-medium group-hover:underline" lang={t.keyword_ko ? 'ko' : 'zh'}>{t.keyword_ko ?? t.keyword}</a>
+                {t.keyword_ko && <span className="ml-2 hidden text-[13px] text-ink-3 md:inline" lang="zh">{t.keyword}</span>}
               </td>
-              <td className="py-2.5 text-right text-ink-2">{t.heat}</td>
+              <td className="py-3.5 pr-2 text-right tabular-nums text-ink-2">{heat(t.heat)}</td>
             </tr>
           ))}
         </tbody>
