@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import LiveBoard from '../../components/LiveBoard';
+import LiveTicker from '../../components/LiveTicker';
 import { Title, Chevron } from '../../components/ui';
 import { PageHead, NextStep, wrap } from '../../components/Blocks';
 import { getLatestTrends } from '../../lib/trends';
@@ -23,12 +24,14 @@ export default async function Trends() {
         sub="순위표만 보면 뉴스입니다. 누가, 왜, 어떤 말로 반응하는지 읽어야 우리 브랜드가 들어갈 자리가 보입니다."
       />
 
+      <section aria-label="지금 뜨는 키워드" className="border-b border-line/60 bg-mist pb-10"><LiveTicker initial={trends} /></section>
+
       <section aria-labelledby="how-title" className="py-20 sm:py-24">
         <div className={wrap}>
           <Title id="how-title" sub="매일 쏟아지는 수백 개의 키워드 가운데, 브랜드가 쓸 수 있는 몇 개를 골라 행동으로 바꿉니다.">이렇게 읽습니다.</Title>
           <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map(([t, d], i) => (
-              <li key={t} className="rounded-[24px] bg-mist p-6">
+              <li key={t} data-reveal style={{ ['--d' as string]: `${i * 90}ms` }} className="rounded-[24px] bg-mist p-6">
                 <p className="text-[15px] text-ink-3">{String(i + 1).padStart(2, '0')}</p>
                 <p className="mt-6 text-xl font-bold tracking-[-0.02em]">{t}</p>
                 <p className="mt-2 text-[15px] leading-[1.6] text-ink-2">{d}</p>
@@ -44,8 +47,8 @@ export default async function Trends() {
             어제의 키워드, 오늘의 마케팅.
           </Title>
           <ul className="mt-14 grid gap-4 lg:grid-cols-2">
-            {trendReads.map((r) => (
-              <li key={r.field} className="flex flex-col rounded-[28px] bg-paper p-7 sm:p-8">
+            {trendReads.map((r, i) => (
+              <li key={r.field} data-reveal style={{ ['--d' as string]: `${(i % 2) * 100}ms` }} className="flex flex-col rounded-[28px] bg-paper p-7 ring-1 ring-black/[0.04] sm:p-8">
                 <p className="inline-flex w-fit rounded-full bg-mist px-3 py-1 text-[13px] font-semibold text-ink-2">{r.field}</p>
                 <ul className="mt-5 space-y-3">
                   {r.signals.map((s) => (
@@ -71,7 +74,7 @@ export default async function Trends() {
             ))}
           </ul>
 
-          <div className="mt-4 rounded-[28px] bg-paper p-7 sm:p-8 md:flex md:items-start md:gap-12">
+          <div data-reveal className="mt-4 rounded-[28px] bg-paper p-7 ring-1 ring-black/[0.04] sm:p-8 md:flex md:items-start md:gap-12">
             <div className="md:w-[38%]">
               <p className="inline-flex w-fit rounded-full bg-risk-bg px-3 py-1 text-[13px] font-semibold text-risk">올라타면 안 되는 트렌드</p>
               <p className="mt-4 text-[15px] leading-[1.65] text-ink-2">순위가 높아도 브랜드가 언급하면 역풍을 맞는 이슈가 있습니다. 같은 날 상위권에 있었지만 저희는 이렇게 제외합니다.</p>
@@ -95,7 +98,7 @@ export default async function Trends() {
       <section aria-labelledby="live-title" className="py-20 sm:py-24">
         <div className="mx-auto max-w-[820px] px-5 sm:px-8">
           <Title id="live-title" sub="키워드를 누르면 원문으로 이동합니다.">지금, 중국에서 뜨는 것.</Title>
-          <div className="mt-12"><LiveBoard initial={trends} rows={10} /></div>
+          <div data-reveal className="mt-12"><LiveBoard initial={trends} rows={10} /></div>
         </div>
       </section>
 
