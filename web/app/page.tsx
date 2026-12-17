@@ -21,7 +21,7 @@ export default async function Home() {
   return (
     <>
       {/* 히어로: 커서를 따라다니는 빛 */}
-      <section data-spotlight className="hero-dark relative overflow-hidden bg-night pb-24 pt-16 text-white md:-mt-[76px] md:pt-44">
+      <section data-spotlight className="hero-dark relative overflow-hidden bg-night pb-24 pt-16 text-white lg:-mt-[76px] lg:pt-44">
         <Signals initial={trends} />
         <div className={`${wrap} relative z-[1] text-center`}>
           <p className="animate-rise inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-4 py-2 text-[13px] font-semibold text-white/80 ring-1 ring-white/[0.1]">
