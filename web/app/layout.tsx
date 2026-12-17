@@ -3,7 +3,6 @@ import './globals.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Motion from '../components/Motion';
-import KakaoFloat from '../components/Kakao';
 
 export const metadata: Metadata = {
   title: { default: 'BAO BRIEF — 중국 사업 무료 검진', template: '%s · BAO BRIEF' },
@@ -22,7 +21,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <KakaoFloat />
         <Motion />
       </body>
     </html>
