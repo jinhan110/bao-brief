@@ -78,7 +78,7 @@
   .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 40%), rgba(255,90,31,.12), transparent 60%); transition: background .2s; z-index: 1; }
   .eyebrow { display: inline-block; font-family: Inter, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .22em; color: var(--ember); text-transform: uppercase; }
-  .hero h1 { position: relative; margin-top: 20px; font-size: clamp(42px, 8vw, 88px); line-height: 1.05; font-weight: 800; letter-spacing: -0.04em; }
+  .hero h1 { position: relative; margin-top: 20px; font-size: clamp(29px, 7.4vw, 88px); line-height: 1.05; font-weight: 800; letter-spacing: -0.04em; }
   .hero h1 .soft { color: #6e6e73; } .hero h1 .hot { color: var(--ember); }
   .hero p.sub { position: relative; max-width: 38rem; margin: 28px auto 0; font-size: clamp(17px, 2.2vw, 20px); color: rgba(245,245,247,.72); line-height: 1.6; }
   .hero .cta { position: relative; margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
@@ -144,6 +144,7 @@
   .hero h1 .line > span { display: inline-block; transform: translateY(110%); animation: lineUp 1.1s var(--ease) forwards; animation-delay: var(--d, 0ms); }
   @keyframes lineUp { to { transform: none; } }
   .hero .wrap { position: relative; z-index: 2; }
+  @media (max-width: 639px) { .hero::after { background: radial-gradient(ellipse 95% 48% at 50% 50%, rgba(9,9,11,.94), rgba(9,9,11,.6) 60%, rgba(9,9,11,.15) 90%, transparent); } }
   .hero .btn-ghost { background: rgba(255,255,255,.1); color: #fff; } .hero .btn-ghost:hover { background: rgba(255,255,255,.18); }
   .btn-ember { background: var(--ember); color: #1a0a03; } .btn-ember:hover { background: #ff7a45; }
   .scroll-cue { position: relative; display: block; margin: 64px auto 0; width: 22px; height: 36px; border: 1.5px solid rgba(255,255,255,.35); border-radius: 12px; }
