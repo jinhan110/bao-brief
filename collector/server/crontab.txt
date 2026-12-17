@@ -1,0 +1,2 @@
+# 15분마다 수집 (crontab -e 에 붙여넣기). 로그는 /var/log/bao-collector.log
+*/15 * * * * docker run --rm --env-file /opt/bao-brief/collector/.env bao-collector >> /var/log/bao-collector.log 2>&1
