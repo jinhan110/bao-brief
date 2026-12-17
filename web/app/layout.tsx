@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import Motion from '../components/Motion';
 
 export const metadata: Metadata = {
   title: { default: 'BAO BRIEF — 중국 사업 무료 검진', template: '%s · BAO BRIEF' },
@@ -13,13 +14,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ko">
       <head>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+        <link rel="stylesheet" href="/fonts/pretendard/pretendardvariable-dynamic-subset.css" />
       </head>
       <body className="font-sans text-base leading-[1.65]">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-paper focus:px-4 focus:py-2">본문으로 건너뛰기</a>
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <Motion />
       </body>
     </html>
   );
