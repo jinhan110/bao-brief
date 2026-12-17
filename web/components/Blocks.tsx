@@ -21,7 +21,7 @@ export function NextStep({ title = '우리 회사도 검진받아 보세요.', n
         <p className="mt-3 text-[17px] text-ink-3">공개 데이터로 본 1차 결과지는 무료, 5영업일 안에 보내 드립니다.</p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
           <a href="/apply/" data-magnetic className="inline-flex h-12 items-center rounded-full bg-action px-7 text-[17px] font-semibold text-white hover:bg-action-dark">무료 검진 신청</a>
-          {next && <a href={next.href} className="inline-flex items-center gap-1 text-[17px] text-link hover:underline">{next.label} <Chevron /></a>}
+          {next && <a href={next.href} className="inline-flex min-h-11 items-center gap-1 text-[17px] text-link hover:underline">{next.label} <Chevron /></a>}
         </div>
       </div>
     </section>

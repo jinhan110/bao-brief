@@ -12,17 +12,17 @@ export default function Footer() {
           <p className="mt-4 max-w-[22rem] text-[15px] leading-[1.6] text-ink-3">중국 사업을 정기 검진합니다. 중국 현지 데이터로 읽고, 현장 경험으로 처방합니다.</p>
           <a href="/apply/" className="mt-6 inline-flex h-11 items-center rounded-full bg-action px-5 text-[15px] font-semibold text-white hover:bg-action-dark">무료 검진 신청</a>
         </div>
-        <nav aria-label="사이트 지도" className="grid grid-cols-2 content-start gap-x-10 gap-y-3 text-[15px] text-ink-2 sm:grid-cols-3 md:justify-self-end">
-          {NAV.map((n) => <a key={n.href} href={n.href} className="hover:text-ink">{n.label}</a>)}
-          <a href="/apply/" className="hover:text-ink">무료 검진 신청</a>
+        <nav aria-label="사이트 지도" className="grid grid-cols-2 content-start gap-x-10 gap-y-0 text-[15px] text-ink-2 sm:grid-cols-3 md:justify-self-end">
+          {NAV.map((n) => <a key={n.href} href={n.href} className="inline-flex min-h-11 items-center hover:text-ink">{n.label}</a>)}
+          <a href="/apply/" className="inline-flex min-h-11 items-center hover:text-ink">무료 검진 신청</a>
         </nav>
       </div>
       <div className="border-t border-line/70">
-        <div className="mx-auto flex max-w-[1120px] flex-col gap-2 px-5 py-5 text-[12px] text-ink-3 sm:px-8 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-[1120px] flex-col gap-2 px-5 py-2 text-[12px] text-ink-3 sm:px-8 md:flex-row md:items-center md:justify-between">
           <p>{info.length ? info.join(' · ') : `© 2026 ${SITE.name}`}</p>
           <ul className="flex gap-5">
-            <li><a href="#" className="hover:text-ink">이용약관</a></li>
-            <li><a href="#" className="font-semibold hover:text-ink">개인정보처리방침</a></li>
+            <li><a href="#" className="inline-flex min-h-11 items-center hover:text-ink">이용약관</a></li>
+            <li><a href="#" className="inline-flex min-h-11 items-center font-semibold hover:text-ink">개인정보처리방침</a></li>
           </ul>
         </div>
       </div>

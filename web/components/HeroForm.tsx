@@ -34,8 +34,8 @@ export default function HeroForm() {
           </button>
         </span>
       </div>
-      <label className="mt-4 flex items-center justify-center gap-2 text-[13px] text-ink-3">
-        <input type="checkbox" name="consent" required className="size-4 accent-action" />
+      <label className="mt-2 flex min-h-11 cursor-pointer items-center justify-center gap-2 text-[13px] text-ink-3">
+        <input type="checkbox" name="consent" required className="size-5 accent-action" />
         <span>검진·연락을 위한 개인정보 수집·이용에 동의합니다</span>
       </label>
       {state === 'error' && <p role="alert" className="mt-2 text-center text-sm text-risk">신청이 실패했어요. 잠시 후 다시 시도해 주세요.</p>}

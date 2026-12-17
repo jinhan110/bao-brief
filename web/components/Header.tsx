@@ -21,7 +21,7 @@ export default function Header() {
   return (
     <header className={`sticky top-0 z-40 transition-[background-color,box-shadow] duration-300 ${scrolled ? 'bg-paper/80 shadow-[0_1px_0_rgba(0,0,0,0.08)] backdrop-blur-xl backdrop-saturate-150' : 'bg-paper/80 backdrop-blur-xl md:bg-transparent md:backdrop-blur-none'}`}>
       <div className="mx-auto flex min-h-16 max-w-[1120px] flex-wrap items-center justify-between gap-x-6 px-5 pt-2 sm:px-8 md:flex-nowrap md:pt-0">
-        <a href="/" aria-label="BAO BRIEF 홈" data-magnetic className="shrink-0"><Logo /></a>
+        <a href="/" aria-label="BAO BRIEF 홈" data-magnetic className="shrink-0 py-2"><Logo /></a>
         <nav ref={navRef} aria-label="주 메뉴" className="nav-fade relative order-3 -mx-5 w-[calc(100%+2.5rem)] overflow-x-auto px-5 md:order-none md:mx-0 md:w-auto md:overflow-visible md:px-0">
           <ul className="flex items-center gap-1 whitespace-nowrap text-[14px] text-ink-2">
             {NAV.map((n) => {

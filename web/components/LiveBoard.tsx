@@ -44,7 +44,7 @@ export default function LiveBoard({ initial, rows = 10 }: { initial: Trend[]; ro
             <tr key={t.rank} className="group border-b border-line/70 transition-colors hover:bg-mist/70">
               <td className={`py-3.5 pl-2 font-bold tabular-nums ${t.rank <= 3 ? 'text-action' : 'text-ink-3'}`}>{t.rank}</td>
               <td className="py-3.5 pr-4">
-                <a href={t.url} target="_blank" rel="noreferrer" className="font-medium group-hover:underline" lang={t.keyword_ko ? 'ko' : 'zh'}>{t.keyword_ko ?? t.keyword}</a>
+                <a href={t.url} target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center font-medium group-hover:underline" lang={t.keyword_ko ? 'ko' : 'zh'}>{t.keyword_ko ?? t.keyword}</a>
                 {t.keyword_ko && <span className="ml-2 hidden text-[13px] text-ink-3 md:inline" lang="zh">{t.keyword}</span>}
               </td>
               <td className="py-3.5 pr-2 text-right tabular-nums text-ink-2">{heat(t.heat)}</td>
