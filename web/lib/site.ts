@@ -1,7 +1,7 @@
 /** 사업자 정보: 값을 채운 항목만 푸터에 보인다 (빈 칸은 숨김). */
 export const SITE = {
   name: 'BAO BRIEF',
-  domain: 'bao.ai.kr',
+  domain: 'brief.bao.ai.kr',
   company: '',      // 상호
   ceo: '',          // 대표자
   bizNo: '',        // 사업자등록번호
