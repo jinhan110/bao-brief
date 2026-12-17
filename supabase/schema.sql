@@ -64,7 +64,7 @@ create table if not exists public.leads (
   concern       text,
   consent       boolean not null default false,
   score         int,
-  tier          text,                 -- A(즉시 연락) / B(진단 후 연락) / C(뉴스·자료 발송)
+  tier          text,                 -- A(즉시 연락) / B(진단 후 연락) / C(자료 발송) / N(간편 신청, 추가 정보 필요 → 1영업일 안에 연락)
   status        text not null default 'new',   -- new / diagnosing / sent / meeting / won / lost
   notified      boolean not null default false
 );
@@ -93,7 +93,12 @@ begin
   s := s + 5 * coalesce(array_length(new.modules, 1), 0);
   s := s + case when new.category in ('뷰티','패션','F&B','생활용품') then 10 else 0 end;
   new.score := s;
-  new.tier := case when s >= 70 then 'A' when s >= 45 then 'B' else 'C' end;
+  -- 첫 화면 간편 신청처럼 진출 단계·운영 방식·매출을 하나도 모르면 등급 대신 N(추가 정보 필요)
+  if new.stage is null and new.operation is null and new.monthly_sales is null then
+    new.tier := 'N';
+  else
+    new.tier := case when s >= 70 then 'A' when s >= 45 then 'B' else 'C' end;
+  end if;
   return new;
 end $$;
 
