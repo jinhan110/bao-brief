@@ -4,6 +4,7 @@ import LiveTicker from '../components/LiveTicker';
 import LiveStats from '../components/LiveStats';
 import ServiceType from '../components/ServiceType';
 import ScrollFillText from '../components/ScrollFillText';
+import Signals from '../components/Signals';
 import { Chevron } from '../components/ui';
 import { wrap } from '../components/Blocks';
 import { getLatestTrends } from '../lib/trends';
@@ -20,17 +21,18 @@ export default async function Home() {
   return (
     <>
       {/* 히어로: 커서를 따라다니는 빛 */}
-      <section data-spotlight className="overflow-hidden bg-mist pb-24 pt-16 md:-mt-[76px] md:pt-44">
-        <div className={`${wrap} text-center`}>
-          <p className="animate-rise inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-[13px] font-semibold text-ink-2 ring-1 ring-black/[0.05]">
-            <span className="live-dot size-2 rounded-full bg-[#34c759]" aria-hidden="true" />
+      <section data-spotlight className="hero-dark relative overflow-hidden bg-night pb-24 pt-16 text-white md:-mt-[76px] md:pt-44">
+        <Signals initial={trends} />
+        <div className={`${wrap} relative z-[1] text-center`}>
+          <p className="animate-rise inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-4 py-2 text-[13px] font-semibold text-white/80 ring-1 ring-white/[0.1]">
+            <span className="live-dot size-2 rounded-full bg-ember" aria-hidden="true" />
             중국 현지 플랫폼 실시간 수집 중
           </p>
-          <h1 className="animate-rise mx-auto mt-7 max-w-[13em] text-balance text-[clamp(44px,8vw,96px)] font-extrabold leading-[1.02] tracking-[-0.045em] [animation-delay:80ms]">
-            중국 사업도<br /><span className="bg-gradient-to-r from-ink via-ink to-action bg-clip-text text-transparent">정기 검진</span>이 필요합니다.
+          <h1 className="animate-rise mx-auto mt-7 max-w-[13em] text-balance text-[clamp(44px,8vw,96px)] font-extrabold leading-[1.04] tracking-[-0.045em] [animation-delay:80ms]">
+            중국에서 <span className="text-ember">터지기</span> 전에,<br /><span className="text-white/45">먼저</span> 검진하세요.
           </h1>
-          <p className="animate-rise mx-auto mt-7 max-w-[34em] text-balance text-[clamp(17px,2vw,22px)] leading-[1.55] text-ink-2 [animation-delay:160ms]">
-            세무는 세무법인에, 법률은 법무법인에 맡기면서 중국 사업은 DT 보고만 믿고 계신가요? 가격, 재고, 상표, 광고비까지 무료로 검진해 드립니다.
+          <p className="animate-rise mx-auto mt-7 max-w-[34em] text-balance text-[clamp(17px,2vw,21px)] leading-[1.6] text-white/70 [animation-delay:160ms]">
+            좋은 신호(爆款)는 먼저 올라타고, 나쁜 신호는 터지기 전에 막아야 합니다. 대리상 의존, 무너지는 가격, 재고와 상표, 광고비까지 중국 현지 데이터로 무료 검진해 드립니다.
           </p>
           <div className="animate-rise mt-10 [animation-delay:240ms]"><HeroForm /></div>
           <div className="mx-auto mt-20 max-w-[960px]"><SampleReport /></div>
@@ -60,11 +62,11 @@ export default async function Home() {
       {/* 스크롤하면 차오르는 핵심 메시지 */}
       <section aria-label="핵심 메시지" className="bg-mist py-28 sm:py-40">
         <div className={wrap}>
-          <p className="text-[13px] font-semibold tracking-[0.12em] text-action">WHY ALL TEAMS</p>
+          <p className="text-[13px] font-semibold tracking-[0.2em] text-action">爆 — BEFORE IT BLOWS UP</p>
           <ScrollFillText
-            text="회사 안의 모든 부서가 중국을 이해하고 공감할 때, 중국에서 성공할 확률이 올라갑니다."
+            text="매일 수많은 글이 올라오고, 그중 몇 개만 터집니다. 터지고 나서 보면 늦습니다."
             className="mt-6 max-w-[18em] text-balance text-[clamp(34px,5.6vw,72px)] font-extrabold leading-[1.18] tracking-[-0.04em]" />
-          <a href="/teams/" className="mt-10 inline-flex min-h-11 items-center gap-1 text-[17px] text-link hover:underline">전 부서의 중국 보기 <Chevron /></a>
+          <a href="/trends/" className="mt-10 inline-flex min-h-11 items-center gap-1 text-[17px] text-link hover:underline">지금 뜨는 신호 보기 <Chevron /></a>
         </div>
       </section>
 
@@ -86,7 +88,7 @@ export default async function Home() {
           <ul className="mt-10 grid gap-4 sm:grid-cols-2">
             {more.map((m, i) => (
               <li key={m.href} data-reveal style={{ ['--d' as string]: `${i * 80}ms` }}>
-                <a href={m.href} data-spotlight className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-paper p-8 ring-1 ring-black/[0.04] transition-shadow hover:shadow-[0_30px_60px_-30px_rgba(0,30,80,0.3)] sm:p-10">
+                <a href={m.href} data-spotlight className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-paper p-8 ring-1 ring-black/[0.04] transition-shadow hover:shadow-[0_30px_60px_-30px_rgba(60,20,0,0.3)] sm:p-10">
                   <span className="text-[13px] font-semibold tabular-nums text-ink-3">{m.no}</span>
                   <span className="mb-8 mt-10 block">
                     <span className="block text-[28px] font-bold tracking-[-0.025em]">{m.title}</span>
