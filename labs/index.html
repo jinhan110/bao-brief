@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAO LABS — 중국을 읽고, 브랜드를 만듭니다</title>
+<meta name="description" content="BAO LABS는 한국 브랜드의 중국 사업을 진단하고 운영합니다. 중국 현지 데이터로 읽고, 현장 경험으로 실행합니다.">
+<meta property="og:title" content="BAO LABS">
+<meta property="og:description" content="중국을 읽고, 브랜드를 만듭니다.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --ink: #1d1d1f; --ink-2: #424245; --ink-3: #6e6e73; --paper: #fff; --mist: #f5f5f7;
+    --line: #d2d2d7; --action: #0071e3; --action-dark: #0062c4; --kakao: #FEE500;
+    --wrap: 1120px; --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    color: var(--ink); background: var(--paper); word-break: keep-all; -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; line-height: 1.5; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 3px solid rgba(0,113,227,.5); outline-offset: 2px; border-radius: 8px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 640px) { .wrap { padding: 0 32px; } }
+  .skip { position: absolute; left: -9999px; } .skip:focus { left: 12px; top: 12px; z-index: 99; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 10px; }
+
+  /* 헤더 */
+  header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.82); backdrop-filter: saturate(150%) blur(18px); -webkit-backdrop-filter: saturate(150%) blur(18px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  header.scrolled { border-bottom-color: rgba(0,0,0,.08); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+  .logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: .06em; font-size: 16px; padding: 8px 0; }
+  .logo svg { width: 28px; height: 28px; flex: none; }
+  nav.main { display: none; gap: 4px; font-size: 14px; color: var(--ink-2); }
+  nav.main a { padding: 10px 14px; border-radius: 999px; transition: background .2s, color .2s; }
+  nav.main a:hover { background: rgba(29,29,31,.05); color: var(--ink); }
+  @media (min-width: 860px) { nav.main { display: flex; } }
+  .actions { display: flex; align-items: center; gap: 6px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 16px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: background .2s, filter .2s, transform .2s; }
+  .btn-ink { background: var(--ink); color: #fff; } .btn-ink:hover { background: var(--action); }
+  .btn-kakao { background: var(--kakao); color: #191919; } .btn-kakao:hover { filter: brightness(.95); }
+  .btn-kakao span { display: none; } .btn-kakao.icon { width: 36px; padding: 0; }
+  @media (min-width: 640px) { .btn-kakao span { display: inline; } .btn-kakao.icon { width: auto; padding: 0 14px; } }
+  .btn-lg { height: 52px; padding: 0 26px; font-size: 16px; }
+  .btn-blue { background: var(--action); color: #fff; } .btn-blue:hover { background: var(--action-dark); }
+  .btn-ghost { background: rgba(29,29,31,.06); color: var(--ink); } .btn-ghost:hover { background: rgba(29,29,31,.1); }
+  .bubble { width: 18px; height: 18px; }
+
+  /* 히어로 */
+  .hero { position: relative; overflow: hidden; background: var(--mist); padding: 112px 0 120px; text-align: center; }
+  .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 30%), rgba(0,113,227,.10), transparent 60%); transition: background .2s; }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .16em; color: var(--action); text-transform: uppercase; }
+  .hero h1 { position: relative; margin-top: 20px; font-size: clamp(42px, 8vw, 88px); line-height: 1.05; font-weight: 800; letter-spacing: -0.04em; }
+  .hero h1 .soft { color: #a1a1a6; }
+  .hero p.sub { position: relative; max-width: 36rem; margin: 28px auto 0; font-size: clamp(17px, 2.2vw, 21px); color: var(--ink-2); line-height: 1.6; }
+  .hero .cta { position: relative; margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+  section { padding: 104px 0; }
+  @media (max-width: 639px) { section { padding: 80px 0; } .hero { padding: 88px 0 96px; } }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--action); text-transform: uppercase; }
+  h2 { margin-top: 14px; font-size: clamp(32px, 5vw, 56px); line-height: 1.12; font-weight: 800; letter-spacing: -0.035em; }
+  h2 .soft { color: #c2c2c7; }
+  .lead { margin-top: 20px; max-width: 40rem; font-size: 18px; color: var(--ink-2); line-height: 1.65; }
+
+  /* 철학 */
+  .belief { font-size: clamp(28px, 4.6vw, 52px); line-height: 1.25; font-weight: 800; letter-spacing: -0.035em; max-width: 22em; }
+  .belief .w { color: #d2d2d7; transition: color .5s var(--ease); } .belief .w.on { color: var(--ink); }
+  .principles { margin-top: 64px; display: grid; gap: 16px; }
+  @media (min-width: 760px) { .principles { grid-template-columns: repeat(3, 1fr); } }
+  .principle { border-top: 2px solid var(--ink); padding-top: 20px; }
+  .principle b { display: block; font-size: 20px; letter-spacing: -0.02em; }
+  .principle p { margin-top: 8px; color: var(--ink-2); font-size: 16px; line-height: 1.6; }
+
+  /* 구조도 */
+  .tree { margin-top: 56px; }
+  .tree-root { display: flex; justify-content: center; }
+  .node-root { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; border-radius: 20px; padding: 16px 24px; font-weight: 800; letter-spacing: .06em; font-size: 18px; }
+  .node-root svg { width: 30px; height: 30px; }
+  .stem { width: 2px; height: 36px; background: var(--line); margin: 0 auto; }
+  .branches { position: relative; display: grid; gap: 16px; }
+  @media (min-width: 760px) {
+    .branches { grid-template-columns: 1fr 1fr; padding-top: 36px; }
+    .branches::before { content: ''; position: absolute; top: 0; left: 25%; right: 25%; height: 2px; background: var(--line); }
+    .branch { position: relative; } .branch::before { content: ''; position: absolute; top: -36px; left: 50%; width: 2px; height: 36px; background: var(--line); }
+  }
+  .branch { background: var(--paper); border: 1px solid rgba(0,0,0,.08); border-radius: 24px; padding: 28px; }
+  .branch h3 { font-size: 13px; letter-spacing: .14em; color: var(--ink-3); text-transform: uppercase; }
+  .branch .title { margin-top: 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .chips { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; background: var(--mist); }
+  .chip.live { background: var(--ink); color: #fff; }
+  .chip.soon { color: var(--ink-3); background: transparent; border: 1px dashed var(--line); }
+
+  /* 서비스 */
+  .grid { margin-top: 56px; display: grid; gap: 16px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 980px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .card { position: relative; display: flex; flex-direction: column; min-height: 220px; background: var(--paper); border-radius: 24px; padding: 28px; border: 1px solid rgba(0,0,0,.07); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(0,30,80,.35); }
+  .card .name { font-size: 22px; font-weight: 800; letter-spacing: .02em; }
+  .card .name small { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--ink-3); }
+  .card p { margin-top: 14px; color: var(--ink-2); font-size: 16px; line-height: 1.6; flex: 1; }
+  .card .tag { margin-top: 20px; align-self: flex-start; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 6px 12px; background: var(--mist); color: var(--ink-2); }
+  .card.feature { background: var(--ink); color: #fff; border-color: transparent; }
+  .card.feature p { color: rgba(255,255,255,.75); } .card.feature .name small { color: rgba(255,255,255,.6); }
+  .card.feature .tag { background: var(--action); color: #fff; }
+  .card.feature .go { margin-top: 20px; font-weight: 700; font-size: 15px; }
+  .card.feature .tag + .go { margin-top: 12px; }
+  .note { margin-top: 20px; font-size: 14px; color: var(--ink-3); }
+
+  /* 브랜드 */
+  .brands { margin-top: 56px; display: grid; gap: 16px; }
+  @media (min-width: 760px) { .brands { grid-template-columns: repeat(3, 1fr); } }
+  .brand { position: relative; overflow: hidden; border-radius: 28px; min-height: 300px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; color: var(--ink); }
+  .brand.f { background: linear-gradient(160deg, #ecebe8, #d9d6d0); }
+  .brand.b { background: linear-gradient(160deg, #f4ece9, #e6d4cf); }
+  .brand.w { background: linear-gradient(160deg, #e9efe8, #d3dfd1); }
+  .brand .cat { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(29,29,31,.6); }
+  .brand .big { font-size: clamp(34px, 4vw, 44px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+  .brand .desc { margin-top: 10px; font-size: 15px; color: rgba(29,29,31,.7); }
+  .brand .soon { align-self: flex-start; margin-top: 24px; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.65); }
+
+  /* 문의 */
+  .contact { background: var(--ink); color: #fff; text-align: center; }
+  .contact h2 .soft { color: #6e6e73; }
+  .contact .lead { margin-left: auto; margin-right: auto; color: rgba(255,255,255,.7); }
+  .contact .cta { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .contact .btn-ghost { background: rgba(255,255,255,.12); color: #fff; } .contact .btn-ghost:hover { background: rgba(255,255,255,.2); }
+
+  footer { border-top: 1px solid rgba(0,0,0,.08); padding: 40px 0; font-size: 13px; color: var(--ink-3); }
+  footer .row { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  footer nav a { display: inline-flex; min-height: 44px; align-items: center; } footer nav a:hover { color: var(--ink); }
+
+  /* 등장 */
+  .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0ms); }
+  .js [data-reveal].in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } .js [data-reveal] { opacity: 1; transform: none; } .belief .w { color: var(--ink); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header id="top">
+  <div class="wrap bar">
+    <a href="#top" class="logo" aria-label="BAO LABS 홈">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1d1d1f"/><circle cx="14" cy="14" r="6.2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="14" cy="14" r="1.9" fill="#fff"/></svg>
+      BAO LABS
+    </a>
+    <nav class="main" aria-label="주요 메뉴">
+      <a href="#about">회사</a><a href="#structure">구조</a><a href="#services">서비스</a><a href="#brands">브랜드</a><a href="#contact">문의</a>
+    </nav>
+    <div class="actions">
+      <a class="btn btn-kakao icon" href="https://pf.kakao.com/_yabDX/chat" target="_blank" rel="noopener noreferrer" aria-label="카카오톡으로 상담하기 (새 창)">
+        <svg class="bubble" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.3c-.1.4.3.7.6.5l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7s-4-7.3-9-7.3Z"/></svg><span>카톡 상담</span>
+      </a>
+      <a class="btn btn-ink" href="https://brief.bao.ai.kr/apply/">무료 검진 <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>BAO LABS</span>
+      <h1 data-reveal style="--d:80ms">중국을 읽고,<br><span class="soft">브랜드를</span> 만듭니다.</h1>
+      <p class="sub" data-reveal style="--d:160ms">BAO LABS는 한국 브랜드의 중국 사업을 진단하고 운영합니다. 중국 현지 데이터로 읽고, 현장 경험으로 실행합니다.</p>
+      <div class="cta" data-reveal style="--d:240ms">
+        <a class="btn btn-lg btn-blue" href="https://brief.bao.ai.kr/apply/">무료 검진 받기</a>
+        <a class="btn btn-lg btn-ghost" href="#services">서비스 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <p class="kicker" data-reveal>WHY BAO LABS</p>
+      <p class="belief" id="belief" data-text="회사 안의 모든 부서가 중국을 이해하고 공감할 때, 중국에서 성공할 확률이 올라갑니다." aria-label="회사 안의 모든 부서가 중국을 이해하고 공감할 때, 중국에서 성공할 확률이 올라갑니다." style="margin-top:20px">회사 안의 모든 부서가 중국을 이해하고 공감할 때, 중국에서 성공할 확률이 올라갑니다.</p>
+      <div class="principles">
+        <div class="principle" data-reveal><b>현지 원문으로 읽습니다</b><p>2차 기사가 아니라 중국 현지 플랫폼의 원문 데이터로 시장을 봅니다.</p></div>
+        <div class="principle" data-reveal style="--d:80ms"><b>구조부터 봅니다</b><p>대리상·총판 의존, 무너지는 가격, 재고와 상표 문제처럼 매출 아래의 구조를 먼저 점검합니다.</p></div>
+        <div class="principle" data-reveal style="--d:160ms"><b>끝까지 실행합니다</b><p>진단에서 멈추지 않고 매장 운영, 콘텐츠, 라이브, 유통까지 직접 이어서 실행합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="structure" style="background:var(--mist)">
+    <div class="wrap">
+      <p class="kicker" data-reveal>STRUCTURE</p>
+      <h2 data-reveal style="--d:60ms">하나의 회사, <span class="soft">두 갈래의 일.</span></h2>
+      <p class="lead" data-reveal style="--d:120ms">기업을 돕는 B2B 서비스와, 직접 만드는 소비자 브랜드로 나뉩니다.</p>
+      <div class="tree" data-reveal style="--d:160ms">
+        <div class="tree-root"><span class="node-root"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#fff"/><circle cx="14" cy="14" r="6.2" fill="none" stroke="#1d1d1f" stroke-width="2.2"/><circle cx="14" cy="14" r="1.9" fill="#1d1d1f"/></svg>BAO LABS</span></div>
+        <div class="stem"></div>
+        <div class="branches">
+          <div class="branch">
+            <h3>For Business</h3>
+            <p class="title">B2B 서비스</p>
+            <div class="chips">
+              <a class="chip live" href="https://brief.bao.ai.kr/">BAO BRIEF →</a>
+              <span class="chip">BAO STORE</span><span class="chip">BAO LIVE</span><span class="chip">BAO STUDIO</span>
+              <span class="chip">BAO TRADE</span><span class="chip">BAO LOGISTICS</span><span class="chip">BAO SPACE</span>
+              <span class="chip">BAO CLASS</span><span class="chip soon">BAO DATA · 준비 중</span>
+            </div>
+          </div>
+          <div class="branch">
+            <h3>For Consumers</h3>
+            <p class="title">소비자 브랜드</p>
+            <div class="chips">
+              <span class="chip soon">Fashion · 준비 중</span><span class="chip soon">Beauty · 준비 중</span><span class="chip soon">Wellness · 준비 중</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <p class="kicker" data-reveal>FOR BUSINESS</p>
+      <h2 data-reveal style="--d:60ms">진단부터 운영까지, <span class="soft">한 팀이 맡습니다.</span></h2>
+      <p class="lead" data-reveal style="--d:120ms">모든 일은 무료 검진에서 시작합니다. 결과에 따라 필요한 서비스만 이어서 진행합니다.</p>
+      <div class="grid">
+        <a class="card feature" href="https://brief.bao.ai.kr/" data-reveal>
+          <span class="name">BAO BRIEF<small>중국 사업 검진 · 트렌드 브리핑</small></span>
+          <p>대리상·인플루언서·라이브 매출을 공개 데이터로 무료 검진하고, 중국 현지 트렌드를 매일 읽어 드립니다.</p>
+          <span class="tag">지금 신청 가능</span>
+          <span class="go">BAO BRIEF 바로가기 →</span>
+        </a>
+        <div class="card" data-reveal style="--d:60ms"><span class="name">BAO STORE<small>공식몰 운영 대행</small></span><p>티몰·더우인·샤오훙수 공식몰(旗舰店)의 입점부터 일상 운영까지 맡습니다.</p><span class="tag">운영 대행</span></div>
+        <div class="card" data-reveal style="--d:120ms"><span class="name">BAO LIVE<small>라이브커머스</small></span><p>왕훙 섭외와 검증, 브랜드 자체 라이브 방송 구축까지 함께합니다.</p><span class="tag">라이브</span></div>
+        <div class="card" data-reveal><span class="name">BAO STUDIO<small>콘텐츠 · 광고</small></span><p>중국 플랫폼에 맞는 콘텐츠와 광고 소재를 만들고, 광고 집행을 관리합니다.</p><span class="tag">콘텐츠</span></div>
+        <div class="card" data-reveal style="--d:60ms"><span class="name">BAO TRADE<small>유통 구조 설계</small></span><p>한 대리상에 끌려다니지 않도록 대리상·총판 구조를 다시 짜고, B2B 유통을 연결합니다.</p><span class="tag">유통</span></div>
+        <div class="card" data-reveal style="--d:120ms"><span class="name">BAO LOGISTICS<small>공급망 · 물류</small></span><p>공급망과 통관·물류 흐름을 점검하고, 믿을 수 있는 물류 파트너와 연결합니다.</p><span class="tag">공급망</span></div>
+        <div class="card" data-reveal><span class="name">BAO SPACE<small>오프라인 진출</small></span><p>중국 현지 팝업스토어와 오프라인 매장 진출을 기획하고 운영합니다.</p><span class="tag">오프라인</span></div>
+        <div class="card" data-reveal style="--d:60ms"><span class="name">BAO CLASS<small>전 부서 중국 교육</small></span><p>마케팅만이 아니라 영업·재무·SCM까지, 부서별로 필요한 중국을 브리핑합니다.</p><span class="tag">교육</span></div>
+        <div class="card" data-reveal style="--d:120ms"><span class="name">BAO DATA<small>데이터 · 리포트</small></span><p>중국 현지 유료 데이터로 만든 시장 리포트와 데이터 상품을 준비하고 있습니다.</p><span class="tag">준비 중</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="brands" style="background:var(--mist)">
+    <div class="wrap">
+      <p class="kicker" data-reveal>FOR CONSUMERS</p>
+      <h2 data-reveal style="--d:60ms">직접 만드는 <span class="soft">브랜드.</span></h2>
+      <p class="lead" data-reveal style="--d:120ms">중국과 한국 시장을 함께 보는 시선으로, 우리만의 브랜드를 준비하고 있습니다.</p>
+      <div class="brands">
+        <div class="brand f" data-reveal><div><span class="cat">Fashion</span><p class="big" style="margin-top:16px">패션</p><p class="desc">여성 컨템포러리 패션</p></div><span class="soon">Coming soon</span></div>
+        <div class="brand b" data-reveal style="--d:80ms"><div><span class="cat">Beauty</span><p class="big" style="margin-top:16px">뷰티</p><p class="desc">화장품 브랜드</p></div><span class="soon">Coming soon</span></div>
+        <div class="brand w" data-reveal style="--d:160ms"><div><span class="cat">Wellness</span><p class="big" style="margin-top:16px">웰니스</p><p class="desc">건강기능식품 브랜드</p></div><span class="soon">Coming soon</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="kicker" data-reveal>CONTACT</p>
+      <h2 data-reveal style="--d:60ms">중국 사업, <span class="soft">어디서부터 볼지</span><br>모르겠다면.</h2>
+      <p class="lead" data-reveal style="--d:120ms">무료 검진으로 지금 상태부터 확인하세요. 궁금한 점은 카카오톡으로 바로 물어보셔도 됩니다.</p>
+      <div class="cta" data-reveal style="--d:180ms">
+        <a class="btn btn-lg btn-blue" href="https://brief.bao.ai.kr/apply/">무료 검진 신청</a>
+        <a class="btn btn-lg btn-ghost" href="https://pf.kakao.com/_yabDX/chat" target="_blank" rel="noopener noreferrer">카톡 상담<span class="skip"> (새 창)</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <a href="#top" class="logo" aria-label="BAO LABS 맨 위로">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1d1d1f"/><circle cx="14" cy="14" r="6.2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="14" cy="14" r="1.9" fill="#fff"/></svg>
+      BAO LABS
+    </a>
+    <nav aria-label="바닥글 메뉴">
+      <a href="https://brief.bao.ai.kr/">BAO BRIEF</a><a href="#services">서비스</a><a href="#brands">브랜드</a><a href="https://pf.kakao.com/_yabDX/chat" target="_blank" rel="noopener noreferrer">카톡 상담</a>
+    </nav>
+    <p>© 2026 BAO LABS</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+  var header = document.querySelector('header');
+  var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+  } else { document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('in'); }); }
+
+  // 스크롤하면 단어가 차례로 진해지는 문장
+  var belief = document.getElementById('belief');
+  if (belief && !reduce) {
+    var words = belief.dataset.text.split(' ');
+    belief.innerHTML = words.map(function (w) { return '<span class="w" aria-hidden="true">' + w + '</span>'; }).join(' ');
+    var spans = belief.querySelectorAll('.w');
+    var fill = function () {
+      var r = belief.getBoundingClientRect(), vh = window.innerHeight;
+      var p = (vh * 0.85 - r.top) / (vh * 0.85 - vh * 0.35);
+      p = Math.max(0, Math.min(1, p));
+      var n = Math.round(p * spans.length);
+      spans.forEach(function (s, i) { s.classList.toggle('on', i < n); });
+    };
+    fill(); window.addEventListener('scroll', fill, { passive: true }); window.addEventListener('resize', fill);
+  }
+
+  // 첫 화면 빛이 마우스를 따라감
+  var hero = document.getElementById('hero');
+  if (hero && !reduce && window.matchMedia('(pointer: fine)').matches) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/why https://brief.bao.ai.kr/why/ 301
+/why/* https://brief.bao.ai.kr/why/:splat 301
+/teams https://brief.bao.ai.kr/teams/ 301
+/teams/* https://brief.bao.ai.kr/teams/:splat 301
+/exams https://brief.bao.ai.kr/exams/ 301
+/exams/* https://brief.bao.ai.kr/exams/:splat 301
+/services https://brief.bao.ai.kr/services/ 301
+/services/* https://brief.bao.ai.kr/services/:splat 301
+/trends https://brief.bao.ai.kr/trends/ 301
+/trends/* https://brief.bao.ai.kr/trends/:splat 301
+/apply https://brief.bao.ai.kr/apply/ 301
+/apply/* https://brief.bao.ai.kr/apply/:splat 301
