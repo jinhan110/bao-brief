@@ -8,6 +8,8 @@
 <meta property="og:title" content="BAO LABS">
 <meta property="og:description" content="중국을 읽고, 브랜드를 만듭니다.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.0/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.0/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
@@ -46,6 +48,11 @@
   .btn-ghost { background: rgba(29,29,31,.06); color: var(--ink); } .btn-ghost:hover { background: rgba(29,29,31,.1); }
   .bubble { width: 18px; height: 18px; }
 
+  /* 워드마크: BÀO / LABS 두 줄 */
+  .wm { display: inline-flex; flex-direction: column; line-height: .92; font-family: Inter, 'Pretendard Variable', Pretendard, -apple-system, sans-serif; }
+  .wm-a { font-weight: 800; font-size: 19px; letter-spacing: .01em; color: var(--ink); }
+  .wm-b { font-weight: 700; font-size: 12.5px; letter-spacing: .06em; color: var(--ink-3); margin-top: 2px; }
+  .wm-lg .wm-a { font-size: 30px; color: #fff; } .wm-lg .wm-b { font-size: 19px; color: #a1a1a6; margin-top: 3px; }
   /* 히어로 */
   .hero { position: relative; overflow: hidden; background: var(--mist); padding: 112px 0 120px; text-align: center; }
   .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none;
@@ -75,19 +82,17 @@
   /* 구조도 */
   .tree { margin-top: 56px; }
   .tree-root { display: flex; justify-content: center; }
-  .node-root { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; border-radius: 20px; padding: 16px 24px; font-weight: 800; letter-spacing: .06em; font-size: 18px; }
+  .node-root { display: inline-flex; align-items: center; background: var(--ink); border-radius: 20px; padding: 18px 28px; }
   .node-root svg { width: 30px; height: 30px; }
   .stem { width: 2px; height: 36px; background: var(--line); margin: 0 auto; }
   .branches { position: relative; display: grid; gap: 16px; }
   @media (min-width: 760px) {
-    .branches { grid-template-columns: 1fr 1fr; padding-top: 36px; }
-    .branches::before { content: ''; position: absolute; top: 0; left: 25%; right: 25%; height: 2px; background: var(--line); }
-    .branch { position: relative; } .branch::before { content: ''; position: absolute; top: -36px; left: 50%; width: 2px; height: 36px; background: var(--line); }
+    .branches { max-width: 760px; margin: 0 auto; }
   }
   .branch { background: var(--paper); border: 1px solid rgba(0,0,0,.08); border-radius: 24px; padding: 28px; }
   .branch h3 { font-size: 13px; letter-spacing: .14em; color: var(--ink-3); text-transform: uppercase; }
   .branch .title { margin-top: 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-  .chips { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; background: var(--mist); }
   .chip.live { background: var(--ink); color: #fff; }
   .chip.soon { color: var(--ink-3); background: transparent; border: 1px dashed var(--line); }
@@ -145,8 +150,7 @@
 <header id="top">
   <div class="wrap bar">
     <a href="#top" class="logo" aria-label="BAO LABS 홈">
-      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1d1d1f"/><circle cx="14" cy="14" r="6.2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="14" cy="14" r="1.9" fill="#fff"/></svg>
-      BAO LABS
+      <span class="wm" aria-hidden="true"><span class="wm-a">BÀO</span><span class="wm-b">LABS</span></span>
     </a>
     <nav class="main" aria-label="주요 메뉴">
       <a href="#about">회사</a><a href="#structure">구조</a><a href="#services">서비스</a><a href="#brands">브랜드</a><a href="#contact">문의</a>
@@ -188,27 +192,19 @@
   <section id="structure" style="background:var(--mist)">
     <div class="wrap">
       <p class="kicker" data-reveal>STRUCTURE</p>
-      <h2 data-reveal style="--d:60ms">하나의 회사, <span class="soft">두 갈래의 일.</span></h2>
-      <p class="lead" data-reveal style="--d:120ms">기업을 돕는 B2B 서비스와, 직접 만드는 소비자 브랜드로 나뉩니다.</p>
+      <h2 data-reveal style="--d:60ms">하나의 회사, <span class="soft">여러 개의 서비스.</span></h2>
+      <p class="lead" data-reveal style="--d:120ms">BAO LABS 아래에서 각 서비스가 하나의 팀처럼 움직입니다.</p>
       <div class="tree" data-reveal style="--d:160ms">
-        <div class="tree-root"><span class="node-root"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#fff"/><circle cx="14" cy="14" r="6.2" fill="none" stroke="#1d1d1f" stroke-width="2.2"/><circle cx="14" cy="14" r="1.9" fill="#1d1d1f"/></svg>BAO LABS</span></div>
+        <div class="tree-root"><span class="node-root" aria-label="BAO LABS"><span class="wm wm-lg" aria-hidden="true"><span class="wm-a">BÀO</span><span class="wm-b">LABS</span></span></span></div>
         <div class="stem"></div>
         <div class="branches">
           <div class="branch">
             <h3>For Business</h3>
-            <p class="title">B2B 서비스</p>
             <div class="chips">
               <a class="chip live" href="https://brief.bao.ai.kr/">BAO BRIEF →</a>
               <span class="chip">BAO STORE</span><span class="chip">BAO LIVE</span><span class="chip">BAO STUDIO</span>
               <span class="chip">BAO TRADE</span><span class="chip">BAO LOGISTICS</span><span class="chip">BAO SPACE</span>
               <span class="chip">BAO CLASS</span><span class="chip soon">BAO DATA · 준비 중</span>
-            </div>
-          </div>
-          <div class="branch">
-            <h3>For Consumers</h3>
-            <p class="title">소비자 브랜드</p>
-            <div class="chips">
-              <span class="chip soon">Fashion · 준비 중</span><span class="chip soon">Beauty · 준비 중</span><span class="chip soon">Wellness · 준비 중</span>
             </div>
           </div>
         </div>
@@ -269,8 +265,7 @@
 <footer>
   <div class="wrap row">
     <a href="#top" class="logo" aria-label="BAO LABS 맨 위로">
-      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1d1d1f"/><circle cx="14" cy="14" r="6.2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="14" cy="14" r="1.9" fill="#fff"/></svg>
-      BAO LABS
+      <span class="wm" aria-hidden="true"><span class="wm-a">BÀO</span><span class="wm-b">LABS</span></span>
     </a>
     <nav aria-label="바닥글 메뉴">
       <a href="https://brief.bao.ai.kr/">BAO BRIEF</a><a href="#services">서비스</a><a href="#brands">브랜드</a><a href="https://pf.kakao.com/_yabDX/chat" target="_blank" rel="noopener noreferrer">카톡 상담</a>
