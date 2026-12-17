@@ -12,8 +12,29 @@ export default function Exams() {
       <PageHead title="세 가지를 검진합니다." sub="공개 데이터로 보는 기본 검진은 무료입니다. 더 깊이 확인해야 할 때는 정밀 검진으로 이어집니다." />
       <section aria-label="검진 항목표" className="py-20 sm:py-24">
         <div className={wrap}>
-          <div className="relative overflow-x-auto">
-            <table className="w-full min-w-[560px] border-collapse text-left">
+          {/* 모바일: 가로 스크롤 없이 과목별 목록 */}
+          <div className="sm:hidden">
+            <div className="flex justify-end gap-1 border-b border-line pb-3 text-center text-[13px] font-semibold">
+              <span className="w-14">기본<span className="block font-normal text-ok">무료</span></span>
+              <span className="w-14">정밀<span className="block font-normal text-ink-3">별도 견적</span></span>
+            </div>
+            {exams.map((g) => (
+              <div key={g.subject} className="border-b border-line py-5">
+                <h3 className="text-lg font-semibold">{g.subject}</h3>
+                <ul className="mt-2">
+                  {g.rows.map(([t, free]) => (
+                    <li key={t} className="flex items-center gap-1 py-2">
+                      <span className="flex-1 pr-2 text-[15px] leading-snug text-ink-2">{t}</span>
+                      <span className="flex w-14 justify-center">{free ? <Check className="size-5 text-ok" /> : <Dash className="size-5 text-line" />}<span className="sr-only">기본 검진 {free ? '포함' : '미포함'}</span></span>
+                      <span className="flex w-14 justify-center"><Check className="size-5 text-action" /><span className="sr-only">정밀 검진 포함</span></span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="relative hidden sm:block">
+            <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="text-[15px]">
                   <th scope="col" className="w-[24%] pb-4 pr-4 font-semibold">검사 과목</th>
