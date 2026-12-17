@@ -108,10 +108,57 @@
   footer nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
   footer nav a { display: inline-flex; min-height: 44px; align-items: center; } footer nav a:hover { color: var(--ink); }
 
+
+  /* ---------- 모션 ---------- */
+  /* 커서 */
+  .cursor-ring, .cursor-dot { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; opacity: 0; transition: opacity .2s; will-change: transform; }
+  .cursor-ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid rgba(29,29,31,.45); border-radius: 50%; transition: opacity .2s, width .3s var(--ease), height .3s var(--ease), margin .3s var(--ease), background .3s, border-color .3s; }
+  .cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--ink); border-radius: 50%; }
+  .cursor-on .cursor-ring, .cursor-on .cursor-dot { opacity: 1; }
+  .cursor-ring.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(0,113,227,.08); border-color: rgba(0,113,227,.5); }
+  .cursor-ring.dark { border-color: rgba(255,255,255,.6); } .cursor-dot.dark { background: #fff; }
+  /* 자석 버튼 */
+  [data-magnetic] { transition: transform .35s var(--ease), background .2s, filter .2s; will-change: transform; }
+  /* 첫 화면: 줄 단위로 올라오는 제목 + 떠다니는 빛 */
+  .hero h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
+  .hero h1 .line > span { display: inline-block; transform: translateY(110%); animation: lineUp 1.1s var(--ease) forwards; animation-delay: var(--d, 0ms); }
+  @keyframes lineUp { to { transform: none; } }
+  .orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; pointer-events: none; }
+  .orb.o1 { width: 420px; height: 420px; left: -80px; top: -60px; background: #cfe3ff; animation: drift1 18s ease-in-out infinite alternate; }
+  .orb.o2 { width: 360px; height: 360px; right: -60px; bottom: -80px; background: #e8dcff; animation: drift2 22s ease-in-out infinite alternate; }
+  .orb.o3 { width: 260px; height: 260px; left: 55%; top: 10%; background: #d9f2ea; animation: drift3 16s ease-in-out infinite alternate; }
+  @keyframes drift1 { to { transform: translate(120px, 80px) scale(1.1); } }
+  @keyframes drift2 { to { transform: translate(-140px, -60px) scale(1.15); } }
+  @keyframes drift3 { to { transform: translate(-80px, 90px) scale(.9); } }
+  .hero .wrap { position: relative; }
+  .scroll-cue { position: relative; margin: 56px auto 0; width: 22px; height: 36px; border: 1.5px solid rgba(29,29,31,.35); border-radius: 12px; }
+  .scroll-cue::after { content: ''; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--ink-3); animation: cue 1.8s var(--ease) infinite; }
+  @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+  /* 원칙: 위 선이 그려짐 */
+  .principle { border-top: 0; position: relative; }
+  .principle::before { content: ''; position: absolute; left: 0; top: 0; height: 2px; width: 0; background: var(--ink); transition: width 1.1s var(--ease); transition-delay: calc(var(--d, 0ms) + 200ms); }
+  .principle.in::before, html:not(.js) .principle::before { width: 100%; }
+  /* 흐르는 띠 */
+  .band { overflow: hidden; padding: 28px 0; border-top: 1px solid rgba(0,0,0,.06); border-bottom: 1px solid rgba(0,0,0,.06); background: var(--paper);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .band-track { display: flex; width: max-content; gap: 48px; animation: marquee 40s linear infinite; }
+  .band-track.rev { animation-direction: reverse; animation-duration: 48s; margin-top: 14px; }
+  .band:hover .band-track { animation-play-state: paused; }
+  .band span { font-size: clamp(28px, 4vw, 48px); font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; font-family: Inter, 'Pretendard Variable', sans-serif; }
+  .band .ghost { color: #d2d2d7; }
+  .band .dot { color: var(--action); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  /* 카드: 마우스 따라 빛 + 살짝 기울기 */
+  .card { overflow: hidden; transform-style: preserve-3d; }
+  .card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(0,113,227,.10), transparent 60%); }
+  .card.feature::after { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.14), transparent 60%); }
+  .card:hover::after { opacity: 1; }
+  .card .name, .card p, .card .tag, .card .go { position: relative; z-index: 1; }
   /* 등장 */
   .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0ms); }
   .js [data-reveal].in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } .js [data-reveal] { opacity: 1; transform: none; } .belief .w { color: var(--ink); } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } .js [data-reveal] { opacity: 1; transform: none; } .belief .w { color: var(--ink); } .hero h1 .line > span { transform: none; } .orb, .band-track, .scroll-cue::after { animation: none !important; } .principle::before { width: 100%; } }
 </style>
 </head>
 <body>
@@ -126,24 +173,26 @@
       <a href="#about">회사</a><a href="#services">서비스</a><a href="#contact">문의</a>
     </nav>
     <div class="actions">
-      <a class="btn btn-kakao icon" href="https://pf.kakao.com/_yabDX/chat" target="_blank" rel="noopener noreferrer" aria-label="카카오톡으로 상담하기 (새 창)">
+      <a data-magnetic class="btn btn-kakao icon" href="https://pf.kakao.com/_yabDX/chat" target="_blank" rel="noopener noreferrer" aria-label="카카오톡으로 상담하기 (새 창)">
         <svg class="bubble" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.3c-.1.4.3.7.6.5l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7s-4-7.3-9-7.3Z"/></svg><span>카톡 상담</span>
       </a>
-      <a class="btn btn-ink" href="https://brief.bao.ai.kr/apply/">무료 검진 <span aria-hidden="true">→</span></a>
+      <a data-magnetic class="btn btn-ink" href="https://brief.bao.ai.kr/apply/">무료 검진 <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </header>
 
 <main id="main">
   <section class="hero" id="hero">
+    <span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span><span class="orb o3" aria-hidden="true"></span>
     <div class="wrap">
       <span class="eyebrow" data-reveal>BAO LABS</span>
-      <h1 data-reveal style="--d:80ms">중국을 읽고,<br><span class="soft">브랜드를</span> 만듭니다.</h1>
+      <h1 aria-label="중국을 읽고, 브랜드를 만듭니다."><span class="line" aria-hidden="true"><span style="--d:120ms">중국을 읽고,</span></span><span class="line" aria-hidden="true"><span style="--d:260ms"><span class="soft">브랜드를</span> 만듭니다.</span></span></h1>
       <p class="sub" data-reveal style="--d:160ms">BAO LABS는 한국 브랜드의 중국 사업을 진단하고 운영합니다. 중국 현지 데이터로 읽고, 현장 경험으로 실행합니다.</p>
       <div class="cta" data-reveal style="--d:240ms">
-        <a class="btn btn-lg btn-blue" href="https://brief.bao.ai.kr/apply/">무료 검진 받기</a>
-        <a class="btn btn-lg btn-ghost" href="#services">서비스 보기</a>
+        <a data-magnetic class="btn btn-lg btn-blue" href="https://brief.bao.ai.kr/apply/">무료 검진 받기</a>
+        <a data-magnetic class="btn btn-lg btn-ghost" href="#services">서비스 보기</a>
       </div>
+      <a href="#about" class="scroll-cue" aria-label="아래로 스크롤"></a>
     </div>
   </section>
 
@@ -159,6 +208,11 @@
     </div>
   </section>
 
+
+  <div class="band" aria-hidden="true">
+    <div class="band-track"><span>BAO BRIEF</span><span class="dot">·</span><span>BAO STORE</span><span class="dot">·</span><span>BAO LIVE</span><span class="dot">·</span><span>BAO STUDIO</span><span class="dot">·</span><span>BAO TRADE</span><span class="dot">·</span><span>BAO LOGISTICS</span><span class="dot">·</span><span>BAO SPACE</span><span class="dot">·</span><span>BAO CLASS</span><span class="dot">·</span><span>BAO DATA</span><span class="dot">·</span><span>BAO BRIEF</span><span class="dot">·</span><span>BAO STORE</span><span class="dot">·</span><span>BAO LIVE</span><span class="dot">·</span><span>BAO STUDIO</span><span class="dot">·</span><span>BAO TRADE</span><span class="dot">·</span><span>BAO LOGISTICS</span><span class="dot">·</span><span>BAO SPACE</span><span class="dot">·</span><span>BAO CLASS</span><span class="dot">·</span><span>BAO DATA</span><span class="dot">·</span></div>
+    <div class="band-track rev"><span class="ghost">중국을 읽고</span><span class="ghost">브랜드를 만듭니다</span><span class="ghost">현지 원문 데이터</span><span class="ghost">진단에서 실행까지</span><span class="ghost">모든 부서의 중국</span><span class="ghost">중국을 읽고</span><span class="ghost">브랜드를 만듭니다</span><span class="ghost">현지 원문 데이터</span><span class="ghost">진단에서 실행까지</span><span class="ghost">모든 부서의 중국</span></div>
+  </div>
 
   <section id="services" style="background:var(--mist)">
     <div class="wrap">
@@ -191,8 +245,8 @@
       <h2 data-reveal style="--d:60ms">중국 사업, <span class="soft">어디서부터 볼지</span><br>모르겠다면.</h2>
       <p class="lead" data-reveal style="--d:120ms">무료 검진으로 지금 상태부터 확인하세요. 궁금한 점은 카카오톡으로 바로 물어보셔도 됩니다.</p>
       <div class="cta" data-reveal style="--d:180ms">
-        <a class="btn btn-lg btn-blue" href="https://brief.bao.ai.kr/apply/">무료 검진 신청</a>
-        <a class="btn btn-lg btn-ghost" href="https://pf.kakao.com/_yabDX/chat" target="_blank" rel="noopener noreferrer">카톡 상담<span class="skip"> (새 창)</span></a>
+        <a data-magnetic class="btn btn-lg btn-blue" href="https://brief.bao.ai.kr/apply/">무료 검진 신청</a>
+        <a data-magnetic class="btn btn-lg btn-ghost" href="https://pf.kakao.com/_yabDX/chat" target="_blank" rel="noopener noreferrer">카톡 상담<span class="skip"> (새 창)</span></a>
       </div>
     </div>
   </section>
@@ -241,6 +295,41 @@
     fill(); window.addEventListener('scroll', fill, { passive: true }); window.addEventListener('resize', fill);
   }
 
+
+  // 커서, 자석 버튼, 카드 기울기 (마우스가 있는 기기에서만)
+  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+    var ring = document.createElement('div'), dot = document.createElement('div');
+    ring.className = 'cursor-ring'; dot.className = 'cursor-dot';
+    document.body.appendChild(ring); document.body.appendChild(dot);
+    var mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+    document.addEventListener('pointermove', function (e) {
+      mx = e.clientX; my = e.clientY; document.documentElement.classList.add('cursor-on');
+      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+      var t = e.target.closest('a, button, .card');
+      ring.classList.toggle('big', !!t);
+      var dark = !!e.target.closest('.contact, .card.feature');
+      ring.classList.toggle('dark', dark); dot.classList.toggle('dark', dark);
+    });
+    document.addEventListener('pointerleave', function () { document.documentElement.classList.remove('cursor-on'); });
+    (function loop() { rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18; ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)'; requestAnimationFrame(loop); })();
+
+    document.querySelectorAll('[data-magnetic]').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * 0.22 + 'px,' + (e.clientY - r.top - r.height / 2) * 0.3 + 'px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+
+    document.querySelectorAll('.card').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%');
+        el.style.transform = 'perspective(1000px) rotateX(' + (0.5 - y) * 5 + 'deg) rotateY(' + (x - 0.5) * 5 + 'deg) translateY(-4px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+  }
   // 첫 화면 빛이 마우스를 따라감
   var hero = document.getElementById('hero');
   if (hero && !reduce && window.matchMedia('(pointer: fine)').matches) {
