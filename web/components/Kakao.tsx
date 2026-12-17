@@ -30,3 +30,14 @@ export default function KakaoFloat() {
     </a>
   );
 }
+
+/** 헤더의 '무료 검진' 버튼 옆 카톡 상담 버튼 (모바일은 아이콘만) */
+export function KakaoHeader() {
+  if (!SITE.kakao) return null;
+  return (
+    <a href={SITE.kakao} target="_blank" rel="noopener noreferrer" data-magnetic aria-label="카카오톡으로 상담하기 (새 창)"
+      className="inline-flex size-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#FEE500] text-[13px] font-semibold text-[#191919] transition-[filter] hover:brightness-95 sm:size-auto sm:h-9 sm:px-3.5">
+      <Bubble className="size-[18px]" /><span className="hidden sm:inline">카톡 상담</span>
+    </a>
+  );
+}
