@@ -40,7 +40,7 @@ export default async function Home() {
       <section aria-labelledby="ticker-title" className="border-b border-line/60 bg-mist pb-10">
         <div className={`${wrap} mb-5 flex items-center justify-between gap-4`}>
           <h2 id="ticker-title" className="text-[14px] font-semibold text-ink-2">지금 중국에서 뜨는 키워드</h2>
-          <a href="/trends/" className="inline-flex items-center gap-1 text-[14px] text-link hover:underline">트렌드 읽기 <Chevron /></a>
+          <a href="/trends/" className="inline-flex min-h-11 items-center gap-1 text-[14px] text-link hover:underline">트렌드 읽기 <Chevron /></a>
         </div>
         <LiveTicker initial={trends} />
       </section>
@@ -61,7 +61,7 @@ export default async function Home() {
         <div className={wrap}>
           <div data-reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <h2 id="svc-title" className="text-balance text-[clamp(32px,4.6vw,56px)] font-bold leading-[1.1] tracking-[-0.03em]">검진하고, 처방합니다.</h2>
-            <a href="/services/" className="inline-flex items-center gap-1 text-[17px] text-link hover:underline">서비스 전체 보기 <Chevron /></a>
+            <a href="/services/" className="inline-flex min-h-11 items-center gap-1 text-[17px] text-link hover:underline">서비스 전체 보기 <Chevron /></a>
           </div>
           <ServiceType />
         </div>
