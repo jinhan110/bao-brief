@@ -1,6 +1,7 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import { submitLead } from '../lib/trends';
+import { KakaoLink } from './Kakao';
 
 export default function HeroForm() {
   const [state, setState] = useState<'idle' | 'busy' | 'ok' | 'demo' | 'error'>('idle');
@@ -18,6 +19,7 @@ export default function HeroForm() {
       <div role="status" className="mx-auto max-w-[46rem] rounded-2xl bg-ok-bg p-5 text-center">
         <p className="font-bold text-ok">수검 신청이 접수됐어요.</p>
         <p className="mt-1 text-ink-2">영업일 1일 안에 연락드리고, 1차 결과지는 5영업일 안에 보내 드립니다. 신청서 페이지에서 더 자세히 적어 주시면 결과지가 정확해져요.</p>
+        <KakaoLink className="mt-4" label="급하시면 카톡으로 바로 문의" />
         {state === 'demo' && <p className="mt-1 text-xs text-ink-3">미리보기라 실제로 저장되지는 않아요.</p>}
       </div>
     );

@@ -1,6 +1,7 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import { submitLead } from '../lib/trends';
+import { KakaoLink } from './Kakao';
 
 const CATEGORIES = ['뷰티', '패션', 'F&B', '생활용품', '기타'];
 const STAGES = ['검토 중', '6개월 안에 진출 예정', '운영 중이고 점검이 필요함', '운영 중인데 성과가 기대에 못 미침'];
@@ -37,6 +38,7 @@ export default function DiagnosisForm() {
       <div role="status" className="rounded-2xl bg-ok-bg p-6">
         <p className="text-xl font-bold text-ok">수검 신청이 접수됐어요.</p>
         <p className="mt-2 text-ink-2">영업일 기준 1일 안에 연락드리고, 공개 데이터로 본 1차 결과지는 5영업일 안에 보내 드립니다.</p>
+        <KakaoLink className="mt-4" label="급하시면 카톡으로 바로 문의" />
         {state === 'demo' && <p className="mt-2 text-xs text-ink-3">미리보기 화면이라 실제로 저장되지는 않아요.</p>}
       </div>
     );

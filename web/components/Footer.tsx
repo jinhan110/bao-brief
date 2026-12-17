@@ -1,6 +1,7 @@
 import { NAV } from '../lib/nav';
 import { SITE } from '../lib/site';
 import Logo from './Logo';
+import { KakaoLink } from './Kakao';
 
 export default function Footer() {
   const info = [SITE.company, SITE.ceo && `대표 ${SITE.ceo}`, SITE.bizNo && `사업자등록번호 ${SITE.bizNo}`, SITE.email && `문의 ${SITE.email}`].filter(Boolean);
@@ -10,7 +11,10 @@ export default function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-[22rem] text-[15px] leading-[1.6] text-ink-3">중국 사업을 정기 검진합니다. 중국 현지 데이터로 읽고, 현장 경험으로 처방합니다.</p>
-          <a href="/apply/" className="mt-6 inline-flex h-11 items-center rounded-full bg-action px-5 text-[15px] font-semibold text-white hover:bg-action-dark">무료 검진 신청</a>
+          <div className="mt-6 flex flex-wrap gap-2">
+          <a href="/apply/" className="inline-flex h-11 items-center rounded-full bg-action px-5 text-[15px] font-semibold text-white hover:bg-action-dark">무료 검진 신청</a>
+          <KakaoLink label="카톡 상담" />
+          </div>
         </div>
         <nav aria-label="사이트 지도" className="grid grid-cols-2 content-start gap-x-10 gap-y-0 text-[15px] text-ink-2 sm:grid-cols-3 md:justify-self-end">
           {NAV.map((n) => <a key={n.href} href={n.href} className="inline-flex min-h-11 items-center hover:text-ink">{n.label}</a>)}
