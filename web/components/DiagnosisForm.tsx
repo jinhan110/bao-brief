@@ -13,7 +13,7 @@ const MODULES = [
   { id: 'live', label: '라방 협업·매출 검진', note: '비용 구조, 매출 진위, 환불률' },
 ];
 
-const field = 'h-12 w-full rounded-xl border border-line bg-paper px-4 text-[17px] text-ink placeholder:text-ink-3/80 focus:border-action';
+const field = 'h-12 w-full rounded-xl border border-line bg-paper px-4 text-[17px] text-ink placeholder:text-ink-3/80 outline-none focus:border-action focus:shadow-[0_0_0_3px_rgba(194,65,12,0.12)]';
 const label = 'mb-2 block text-sm font-medium text-ink';
 
 export default function DiagnosisForm() {
