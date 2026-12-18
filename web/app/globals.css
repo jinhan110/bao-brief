@@ -25,7 +25,13 @@
   @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 }
 
-html { scroll-padding-top: 64px; }
+html { scroll-padding-top: 64px; -webkit-tap-highlight-color: transparent; }
+/* iOS: 탭할 때 회색 번쩍임 없애고, 입력칸 테두리는 부드럽게 바뀌게 */
+input, select, textarea, button, a, label { -webkit-tap-highlight-color: transparent; }
+input, select, textarea { transition: border-color 200ms, box-shadow 200ms; }
+select { -webkit-appearance: none; appearance: none; }
+/* 흐림 효과 헤더가 iOS 선택창이 열릴 때 다시 그려지며 깜빡이지 않도록 별도 레이어로 고정 */
+header > div { -webkit-transform: translateZ(0); transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 body { background: var(--color-paper); color: var(--color-ink); word-break: keep-all; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 ::selection { background: #ffd9c7; }
 a { text-underline-offset: 3px; }
