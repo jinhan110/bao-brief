@@ -21,7 +21,7 @@ export default function Header() {
   }, []);
   return (
     <header className="sticky top-0 z-40 lg:px-6 lg:pt-3">
-      <div className={`mx-auto flex min-h-16 flex-wrap items-center justify-between gap-x-2 px-4 pt-2 min-[375px]:px-5 sm:gap-x-6 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:px-8 lg:flex-nowrap lg:pt-0
+      <div className={`mx-auto flex min-h-16 flex-wrap items-center justify-between gap-x-2 px-4 pt-2 min-[375px]:px-5 sm:gap-x-6 transition-[max-width,width,background-color,box-shadow,border-radius,padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:px-8 lg:flex-nowrap lg:pt-0
         ${scrolled
           ? 'max-w-[1120px] bg-night/85 text-white shadow-[0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl backdrop-saturate-150 lg:min-h-14 lg:w-fit lg:max-w-[1120px] lg:rounded-full lg:px-3 lg:pl-5 lg:shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5)] lg:ring-1 lg:ring-white/[0.08]'
           : `max-w-[1120px] bg-night/85 text-white backdrop-blur-xl ${path === '/' ? 'lg:bg-transparent lg:backdrop-blur-none' : ''}`}`}>
