@@ -26,7 +26,7 @@ export default function HeroForm() {
   const field = 'h-12 w-full rounded-full bg-transparent px-5 text-[16px] text-white placeholder:text-white/40 caret-ember focus:outline-none sm:h-14';
   return (
     <form onSubmit={onSubmit} aria-label="무료 검진 간편 신청" className="mx-auto max-w-[50rem] text-left">
-      <div className="grid gap-1 rounded-[28px] bg-white/[0.06] p-1.5 shadow-[0_20px_60px_-24px_rgba(255,90,31,0.35)] ring-1 ring-white/[0.12] backdrop-blur-md transition-shadow focus-within:ring-2 focus-within:ring-ember/50 sm:grid-cols-[1fr_1fr_1.3fr_auto] sm:items-center sm:rounded-full">
+      <div className="grid gap-1 rounded-[28px] bg-[#141417]/90 p-1.5 shadow-[0_20px_60px_-24px_rgba(255,90,31,0.35)] ring-1 ring-white/[0.12] backdrop-blur-md transition-shadow focus-within:ring-2 focus-within:ring-ember/50 sm:grid-cols-[1fr_1fr_1.3fr_auto] sm:items-center sm:rounded-full">
         <div className="border-b border-white/[0.1] sm:border-b-0 sm:border-r sm:border-white/[0.1]"><label htmlFor="h-company" className="sr-only">회사명</label><input id="h-company" name="company" required autoComplete="organization" placeholder="회사명" className={field} /></div>
         <div className="border-b border-white/[0.1] sm:border-b-0 sm:border-r sm:border-white/[0.1]"><label htmlFor="h-name" className="sr-only">이름</label><input id="h-name" name="name" required autoComplete="name" placeholder="이름" className={field} /></div>
         <div><label htmlFor="h-email" className="sr-only">회사 이메일</label><input id="h-email" name="email" type="email" required autoComplete="email" placeholder="회사 이메일" className={field} /></div>
