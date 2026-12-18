@@ -101,3 +101,4 @@ a[data-spotlight]:hover::before { opacity: 1; }
 .hero-dark form > label { color: rgba(245,245,247,.62); }
 .hero-dark::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 52% 34% at 50% 26%, rgba(9,9,11,.92), rgba(9,9,11,.55) 55%, rgba(9,9,11,.1) 85%, transparent); }
 @media (max-width: 639px) { .hero-dark::after { background: radial-gradient(ellipse 95% 30% at 50% 22%, rgba(9,9,11,.94), rgba(9,9,11,.6) 60%, rgba(9,9,11,.15) 90%, transparent); } }
+.faq summary::-webkit-details-marker { display: none; }
